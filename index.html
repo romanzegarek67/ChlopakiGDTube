@@ -9,9 +9,12 @@
 <style>
 *{box-sizing:border-box}
 body{margin:0;background:#f1f1f1;color:#222;font-family:Arial,sans-serif;transition:background .2s,color .2s}
-header{height:72px;background:white;display:flex;align-items:center;padding:0 22px;gap:20px;border-bottom:1px solid #ddd;position:sticky;top:0;z-index:10}
-.logo{display:flex;align-items:center;cursor:pointer;min-width:170px}
-.logo img{width:160px;height:58px;object-fit:contain}
+header{height:82px;background:white;display:flex;align-items:center;padding:0 22px;gap:20px;border-bottom:1px solid #ddd;position:sticky;top:0;z-index:10}
+
+/* BIGGER LOGO */
+.logo{display:flex;align-items:center;cursor:pointer;min-width:240px}
+.logo img{width:230px;height:68px;object-fit:contain}
+
 .search{display:flex;flex:1;max-width:650px}
 .search input{width:100%;padding:9px;border:1px solid #bbb;font-size:15px}
 button{cursor:pointer;border:1px solid #bbb;background:#f8f8f8;color:#222;padding:8px 13px}
@@ -31,7 +34,7 @@ button:hover{background:#e8e8e8}
 .avatar-wrap img{display:block;width:100%;height:100%;border-radius:50%;object-fit:cover;background:#ddd}
 .owner-crown{position:absolute;right:-5px;top:-9px;font-size:18px;line-height:20px;filter:drop-shadow(0 1px 1px #777);z-index:2}
 #headerAvatar{width:39px;height:39px}
-.layout{display:flex;min-height:calc(100vh - 72px)}
+.layout{display:flex;min-height:calc(100vh - 82px)}
 .sidebar{width:205px;background:#f8f8f8;padding:15px 0;flex-shrink:0;border-right:1px solid #ddd}
 .sidebar button{display:block;width:100%;text-align:left;border:none;padding:12px 20px;background:transparent;font-size:14px}
 .sidebar button:hover,.sidebar button.active{background:#ddd;font-weight:bold}
@@ -83,7 +86,7 @@ h2{font-size:21px;font-weight:normal;margin-top:0}
 .unban-button{background:#238b52;color:white;border:0}
 .unban-button:hover{background:#176d3d}
 
-/* SETTINGS AND NOTIFICATIONS */
+/* NOTIFICATIONS */
 .notification-button{position:relative}
 #notificationCount{display:inline-block;background:#d93636;color:white;border-radius:20px;font-size:11px;padding:2px 6px;margin-left:3px}
 .notification-item{padding:12px;border-bottom:1px solid #ddd;cursor:pointer;overflow-wrap:anywhere}
@@ -123,21 +126,20 @@ body.dark-mode{background:#181818;color:#eee}
 .dark-mode .author-line button{color:#65baff}
 
 @media(max-width:700px){
-header{padding:0 10px;gap:8px;height:64px}
-.logo{min-width:105px}
-.logo img{width:100px;height:48px}
+header{padding:0 10px;gap:8px;height:70px}
+.logo{min-width:150px}
+.logo img{width:145px;height:55px}
 .sidebar{width:125px}
 .sidebar button{padding:11px 8px;font-size:12px}
 main{padding:13px}
 .video-grid{grid-template-columns:repeat(auto-fill,minmax(145px,1fr));gap:15px 10px}
 #notificationPanel{right:-50px;width:260px}
-.layout{min-height:calc(100vh - 64px)}
+.layout{min-height:calc(100vh - 70px)}
 }
 </style>
 </head>
 
 <body>
-
 <header>
 <div class="logo" onclick="showPage('home')">
 <img src="GDtube.png" alt="GDTube">
@@ -156,9 +158,7 @@ main{padding:13px}
 <button onclick="markAllNotificationsRead()">Mark all as read</button>
 <button onclick="loadNotifications()">Refresh</button>
 </div>
-<div id="notificationsList">
-<p class="empty">No notifications.</p>
-</div>
+<div id="notificationsList"><p class="empty">No notifications.</p></div>
 </div>
 
 <button id="signInButton" onclick="openAuth()">Sign in</button>
@@ -194,7 +194,6 @@ main{padding:13px}
 </aside>
 
 <main>
-
 <section id="page-home" class="page active">
 <h2>Featured videos</h2>
 <div id="homeVideos" class="video-grid"></div>
@@ -303,7 +302,6 @@ main{padding:13px}
 <h3>User videos</h3>
 <div id="profileVideos" class="video-grid"></div>
 </section>
-
 </main>
 </div>
 
@@ -401,7 +399,7 @@ if(document.hidden)stopWatchPlayer();
 });
 window.addEventListener('pagehide',stopWatchPlayer);
 
-/* ACCOUNT MENU */
+/* MENUS */
 window.toggleAccountMenu=()=>{
 const m=el('accountMenu');
 m.style.display=m.style.display==='block'?'none':'block';
