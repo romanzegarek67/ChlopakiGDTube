@@ -1,10 +1,10 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>ChłopakiGDTube</title>
-
 <style>
 *{box-sizing:border-box}
 body{margin:0;background:#f1f1f1;color:#222;font-family:Arial,sans-serif;transition:background .2s,color .2s}
@@ -25,7 +25,6 @@ button:hover{background:#e8e8e8}
 #accountMenu button{display:block;width:100%;text-align:left;border:0;background:white;padding:12px}
 #accountMenu button:hover{background:#eee}
 .avatar-button{border:0;background:transparent;padding:2px;border-radius:50%}
-.avatar-button:hover{background:#eee}
 .avatar-wrap{position:relative;display:inline-flex;flex-shrink:0}
 .avatar-wrap img{display:block;width:100%;height:100%;border-radius:50%;object-fit:cover;background:#ddd}
 .owner-crown{position:absolute;right:-5px;top:-9px;font-size:18px;line-height:20px;filter:drop-shadow(0 1px 1px #777);z-index:2}
@@ -91,54 +90,16 @@ h2{font-size:21px;font-weight:normal;margin-top:0}
 .notification-actions button{flex:1}
 .settings-option{background:white;padding:18px;border:1px solid #ddd;max-width:600px;margin-bottom:15px}
 .settings-option select{padding:9px;margin-left:10px}
-
-/* CHANNELS */
-.channels-grid{
-display:grid;
-grid-template-columns:repeat(auto-fill,minmax(210px,1fr));
-gap:16px;
-}
-.channel-card{
-background:white;
-border:1px solid #ddd;
-padding:18px;
-text-align:center;
-cursor:pointer;
-transition:transform .15s,background .15s;
-min-width:0;
-}
-.channel-card:hover{
-transform:translateY(-3px);
-background:#f8f8f8;
-}
-.channel-card .avatar-wrap{
-width:85px;
-height:85px;
-margin:0 auto 12px;
-}
-.channel-card h3{
-margin:5px 0;
-font-size:16px;
-overflow-wrap:anywhere;
-}
-.channel-card p{
-color:#777;
-font-size:13px;
-overflow-wrap:anywhere;
-}
+.channels-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:16px}
+.channel-card{background:white;border:1px solid #ddd;padding:18px;text-align:center;cursor:pointer;transition:transform .15s,background .15s;min-width:0}
+.channel-card:hover{transform:translateY(-3px);background:#f8f8f8}
+.channel-card .avatar-wrap{width:85px;height:85px;margin:0 auto 12px}
+.channel-card h3{margin:5px 0;font-size:16px;overflow-wrap:anywhere}
+.channel-card p{color:#777;font-size:13px;overflow-wrap:anywhere}
 .channel-card button{margin-top:8px}
-.channel-search{
-width:100%;
-max-width:450px;
-padding:12px;
-margin-bottom:20px;
-border:1px solid #bbb;
-font-size:15px;
-}
+.channel-search{width:100%;max-width:450px;padding:12px;margin-bottom:20px;border:1px solid #bbb;font-size:15px}
 .channel-section-title{margin-top:30px}
 .channel-count{font-size:13px;color:#777}
-
-/* TERMS AND COOKIES */
 #welcomeModal{z-index:1000}
 .welcome-content{max-width:680px}
 .terms-box{background:#f1f1f1;color:#222;padding:16px;max-height:42vh;overflow-y:auto;border:1px solid #ddd;margin:15px 0}
@@ -148,16 +109,16 @@ font-size:15px;
 .terms-check input{width:auto;margin:3px 0 0;flex-shrink:0}
 #welcomeError{color:#d93636;min-height:18px;font-size:13px}
 .welcome-accept{width:100%;padding:12px;font-size:15px}
-
-/* DARK MODE */
-body.dark-mode{background:#181818;color:#eee}
-.dark-mode header,.dark-mode .sidebar,.dark-mode .form-box,
-.dark-mode .watch-description,.dark-mode .comment,
-.dark-mode .profile-header,.dark-mode .settings-option,
-.dark-mode .modal-content,.dark-mode #accountMenu,
-.dark-mode #notificationPanel,.dark-mode .channel-card{
-background:#242424;color:#eee;border-color:#444
-}
+.sub-count{color:#777;font-size:14px;margin:8px 0}
+.sub-button{margin-top:8px;min-width:125px}
+.subscribed-button{background:#555;color:white;border:0}
+.subscribers-box{background:white;border:1px solid #ddd;padding:15px;margin:20px 0;max-width:700px}
+.subscriber-row{display:flex;align-items:center;gap:10px;padding:10px 0;border-bottom:1px solid #ddd;cursor:pointer}
+.subscriber-row:last-child{border-bottom:0}
+.subscriber-row .avatar-wrap{width:38px;height:38px}
+.subscriber-row strong{font-size:14px}
+.dark-mode{background:#181818;color:#eee}
+.dark-mode header,.dark-mode .sidebar,.dark-mode .form-box,.dark-mode .watch-description,.dark-mode .comment,.dark-mode .profile-header,.dark-mode .settings-option,.dark-mode .modal-content,.dark-mode #accountMenu,.dark-mode #notificationPanel,.dark-mode .channel-card,.dark-mode .subscribers-box{background:#242424;color:#eee;border-color:#444}
 .dark-mode .sidebar button{color:#eee}
 .dark-mode .sidebar button:hover,.dark-mode .sidebar button.active{background:#393939}
 .dark-mode button{background:#333;color:#eee;border-color:#555}
@@ -165,6 +126,7 @@ background:#242424;color:#eee;border-color:#444
 .dark-mode .primary{background:#238b52;color:white}
 .dark-mode .delete-button,.dark-mode .ban-button{background:#d93636;color:white}
 .dark-mode .unban-button{background:#238b52;color:white}
+.dark-mode .subscribed-button{background:#555;color:white}
 .dark-mode input,.dark-mode textarea,.dark-mode select{background:#333;color:#eee;border-color:#555}
 .dark-mode #accountMenu button{background:#242424;color:#eee}
 .dark-mode #accountMenu button:hover{background:#393939}
@@ -172,13 +134,11 @@ background:#242424;color:#eee;border-color:#444
 .dark-mode .notification-item:hover{background:#393939}
 .dark-mode .notification-item.unread{background:#26384d}
 .dark-mode .menu-user{border-color:#444}
-.dark-mode .video-info-text p,.dark-mode .watch-meta,
-.dark-mode .profile-header p,.dark-mode .menu-user small{color:#aaa}
-.dark-mode .empty,.dark-mode .channel-card p,.dark-mode .channel-count{color:#aaa}
-.dark-mode .video-info-text h3,.dark-mode .comment strong,
-.dark-mode .author-line button{color:#65baff}
+.dark-mode .video-info-text p,.dark-mode .watch-meta,.dark-mode .profile-header p,.dark-mode .menu-user small{color:#aaa}
+.dark-mode .empty,.dark-mode .channel-card p,.dark-mode .channel-count,.dark-mode .sub-count{color:#aaa}
+.dark-mode .video-info-text h3,.dark-mode .comment strong,.dark-mode .author-line button{color:#65baff}
 .dark-mode .terms-box{background:#181818;color:#eee;border-color:#555}
-
+.dark-mode .subscriber-row{border-color:#444}
 @media(max-width:700px){
 header{padding:0 10px;gap:8px;height:70px}
 .logo{min-width:150px}
@@ -194,21 +154,15 @@ main{padding:13px}
 }
 </style>
 </head>
-
 <body>
 <header>
-<div class="logo" onclick="showPage('home')">
-<img src="GDtube.png" alt="GDTube">
-</div>
-
+<div class="logo" onclick="showPage('home')"><img src="GDtube.png" alt="GDTube"></div>
 <div class="search">
 <input id="searchInput" placeholder="Search videos..." oninput="renderVideos()">
 <button onclick="renderVideos()">Search</button>
 </div>
-
 <div class="header-buttons">
 <button id="notificationButton" class="notification-button" style="display:none" onclick="toggleNotifications()">🔔 <span id="notificationCount" style="display:none">0</span></button>
-
 <div id="notificationPanel">
 <div class="notification-actions">
 <button onclick="markAllNotificationsRead()">Mark all as read</button>
@@ -216,20 +170,13 @@ main{padding:13px}
 </div>
 <div id="notificationsList"><p class="empty">No notifications.</p></div>
 </div>
-
 <button id="signInButton" onclick="openAuth()">Sign in</button>
-
 <div id="accountArea" style="display:none">
 <button class="avatar-button" onclick="toggleAccountMenu()">
-<span class="avatar-wrap" id="headerAvatarWrap">
-<img id="headerAvatar" src="" alt="Profile">
-</span>
+<span class="avatar-wrap" id="headerAvatarWrap"><img id="headerAvatar" src="" alt="Profile"></span>
 </button>
 <div id="accountMenu">
-<div class="menu-user">
-<strong id="menuUsername">User</strong>
-<small id="menuEmail"></small>
-</div>
+<div class="menu-user"><strong id="menuUsername">User</strong><small id="menuEmail"></small></div>
 <button onclick="showMyProfile();closeAccountMenu()">👤 My profile</button>
 <button onclick="showPage('settings');closeAccountMenu()">⚙ Settings</button>
 <button onclick="logout()">Log out</button>
@@ -245,6 +192,7 @@ main{padding:13px}
 <button id="nav-newest" onclick="showPage('newest')">🕒 Latest</button>
 <button id="nav-mine" onclick="showPage('mine')">📁 My videos</button>
 <button id="nav-channels" onclick="showPage('channels')">👥 Channels</button>
+<button id="nav-subscriptions" onclick="showPage('subscriptions')">🔔 Subscriptions</button>
 <button onclick="showMyProfile()">👤 My profile</button>
 <button onclick="showPage('upload')">⬆ Upload video</button>
 <button id="nav-settings" onclick="showPage('settings')">⚙ Settings</button>
@@ -254,44 +202,31 @@ main{padding:13px}
 <section id="page-home" class="page active">
 <h2>Recommended channels</h2>
 <div id="recommendedChannels" class="channels-grid"></div>
-
 <h2 class="channel-section-title">Featured videos</h2>
 <div id="homeVideos" class="video-grid"></div>
 </section>
 
 <section id="page-channels" class="page">
 <h2>Explore channels</h2>
-<input
-id="channelSearch"
-class="channel-search"
-placeholder="Search channels..."
-oninput="renderChannels()"
->
+<input id="channelSearch" class="channel-search" placeholder="Search channels..." oninput="renderChannels()">
 <div id="channelsList" class="channels-grid"></div>
 </section>
 
-<section id="page-all" class="page">
-<h2>All videos</h2>
-<div id="allVideos" class="video-grid"></div>
+<section id="page-subscriptions" class="page">
+<h2>Subscriptions</h2>
+<p class="sub-count">Videos from channels you subscribe to.</p>
+<div id="subscriptionVideos" class="video-grid"></div>
 </section>
 
-<section id="page-newest" class="page">
-<h2>Latest videos</h2>
-<div id="newestVideos" class="video-grid"></div>
-</section>
-
-<section id="page-mine" class="page">
-<h2>My videos</h2>
-<div id="myVideos" class="video-grid"></div>
-</section>
+<section id="page-all" class="page"><h2>All videos</h2><div id="allVideos" class="video-grid"></div></section>
+<section id="page-newest" class="page"><h2>Latest videos</h2><div id="newestVideos" class="video-grid"></div></section>
+<section id="page-mine" class="page"><h2>My videos</h2><div id="myVideos" class="video-grid"></div></section>
 
 <section id="page-upload" class="page">
 <h2>Upload video</h2>
 <div class="form-box">
-<label>Video title</label>
-<input id="uploadTitle" placeholder="Enter video title">
-<label>Description</label>
-<textarea id="uploadDescription" placeholder="Describe your video"></textarea>
+<label>Video title</label><input id="uploadTitle" placeholder="Enter video title">
+<label>Description</label><textarea id="uploadDescription" placeholder="Describe your video"></textarea>
 <label>Video file (MP4, WebM, OGG)</label>
 <input id="uploadFile" type="file" accept="video/mp4,video/webm,video/ogg">
 <button class="primary" onclick="uploadVideo()">Upload video</button>
@@ -304,14 +239,13 @@ oninput="renderChannels()"
 <h3>Appearance</h3>
 <label for="themeSelect">Theme:</label>
 <select id="themeSelect" onchange="changeTheme(this.value)">
-<option value="light">Light</option>
-<option value="dark">Dark</option>
+<option value="light">Light</option><option value="dark">Dark</option>
 </select>
 <p>Your selected theme will be saved on this device.</p>
 </div>
 <div class="settings-option">
 <h3>Notifications</h3>
-<p>You can find notifications about likes and comments by clicking the bell icon in the top bar.</p>
+<p>You can find notifications about likes, comments and subscriptions by clicking the bell icon in the top bar.</p>
 <button onclick="loadNotifications()">🔄 Refresh notifications</button>
 </div>
 <div class="settings-option">
@@ -328,9 +262,7 @@ oninput="renderChannels()"
 <p id="watchDate" class="watch-meta"></p>
 <p id="watchViews" class="watch-meta"></p>
 <div class="author-line">
-<span class="avatar-wrap" id="watchAvatarWrap">
-<img id="watchAvatar" src="" alt="Profile picture">
-</span>
+<span class="avatar-wrap" id="watchAvatarWrap"><img id="watchAvatar" src="" alt="Profile picture"></span>
 <button id="watchAuthor" onclick="openAuthorProfile()"></button>
 </div>
 <div style="margin-top:15px">
@@ -350,13 +282,13 @@ oninput="renderChannels()"
 
 <section id="page-profile" class="page">
 <div class="profile-header">
-<span class="avatar-wrap" id="profileAvatarWrap">
-<img id="profileAvatar" src="" alt="Profile">
-</span>
+<span class="avatar-wrap" id="profileAvatarWrap"><img id="profileAvatar" src="" alt="Profile"></span>
 <div>
 <h2 id="profileUsername"></h2>
 <p id="profileBio"></p>
 <small id="profileDate"></small>
+<p id="profileSubscriberCount" class="sub-count">0 subscribers</p>
+<button id="subscribeButton" class="primary sub-button" style="display:none" onclick="toggleSubscription()">Subscribe</button>
 </div>
 </div>
 
@@ -366,13 +298,15 @@ oninput="renderChannels()"
 
 <div id="profileEdit" class="form-box" style="display:none;margin-bottom:25px">
 <h3>Edit profile</h3>
-<label>Username</label>
-<input id="editUsername">
-<label>Bio</label>
-<textarea id="editBio"></textarea>
-<label>Profile picture</label>
-<input id="avatarFile" type="file" accept="image/*">
+<label>Username</label><input id="editUsername">
+<label>Bio</label><textarea id="editBio"></textarea>
+<label>Profile picture</label><input id="avatarFile" type="file" accept="image/*">
 <button class="primary" onclick="saveProfile()">Save profile</button>
+</div>
+
+<div id="mySubscribersSection" class="subscribers-box" style="display:none">
+<h3>My subscribers</h3>
+<div id="mySubscribersList"></div>
 </div>
 
 <h3>User videos</h3>
@@ -384,10 +318,8 @@ oninput="renderChannels()"
 <div id="authModal" class="modal">
 <div class="modal-content">
 <h2>Account</h2>
-<label>Email</label>
-<input id="authEmail" type="email" placeholder="Email">
-<label>Password</label>
-<input id="authPassword" type="password" placeholder="Password">
+<label>Email</label><input id="authEmail" type="email" placeholder="Email">
+<label>Password</label><input id="authPassword" type="password" placeholder="Password">
 <button class="primary" onclick="login()">Sign in</button>
 <button onclick="register()">Create account</button>
 <button onclick="logout()">Log out</button>
@@ -396,16 +328,13 @@ oninput="renderChannels()"
 </div>
 </div>
 
-<!-- FIRST VISIT TERMS AND COOKIES -->
 <div id="welcomeModal" class="modal">
 <div class="modal-content welcome-content">
 <h2>Welcome to ChłopakiGDTube!</h2>
 <p>Please read and accept our Terms of Service and Cookie Policy before using the website.</p>
-
 <div class="terms-box">
 <h3>1. General rules</h3>
 <p>By using ChłopakiGDTube, you agree to follow these rules and respect other users. These rules apply to all users, videos, comments, profiles and other content published on the website.</p>
-
 <h3>2. Prohibited content</h3>
 <p>You must not upload, publish, share, link to or promote:</p>
 <ul>
@@ -418,42 +347,25 @@ oninput="renderChannels()"
 <li>Malware, scams, phishing or harmful links.</li>
 <li>Content that violates another person's privacy or copyright.</li>
 </ul>
-
 <h3>3. Copyright and ownership</h3>
 <p>Only upload videos and other materials that you own or have permission to share. Do not impersonate other creators or upload stolen content.</p>
-
 <h3>4. User responsibility</h3>
 <p>You are responsible for the content you upload and for activity carried out through your account. Do not share your password with other people.</p>
-
 <h3>5. Moderation and penalties</h3>
 <p>Content that violates these rules may be removed. Depending on the seriousness of the violation, accounts may receive a warning, a temporary suspension or a permanent ban. Serious illegal content may be reported to the appropriate authorities.</p>
-
 <h3>6. Reporting content</h3>
 <p>If you find prohibited content, contact the website administrator. Do not download, save, copy or redistribute illegal content.</p>
-
 <h3>7. Cookies and local storage</h3>
 <p>This website uses essential browser storage to remember settings such as your selected theme and to support login sessions. Supabase authentication may also use browser storage to maintain your session. We do not use this consent screen to authorize advertising or analytics cookies.</p>
-
 <h3>8. Privacy</h3>
 <p>Do not publish private information about yourself or other people without permission. Information submitted to the website may be processed by the services needed to operate the website, including Supabase.</p>
-
 <h3>9. Changes to these rules</h3>
 <p>These rules may be updated when necessary. The current version will be shown to users when they next visit the website after a new version is introduced.</p>
-
 <h3>10. Contact</h3>
 <p>For questions or reports about content, contact the website administrator through the available website channels.</p>
 </div>
-
-<label class="terms-check">
-<input type="checkbox" id="termsCheckbox">
-<span>I have read and agree to the Terms of Service.</span>
-</label>
-
-<label class="terms-check">
-<input type="checkbox" id="cookiesCheckbox">
-<span>I understand and accept the use of essential cookies and browser storage described above.</span>
-</label>
-
+<label class="terms-check"><input type="checkbox" id="termsCheckbox"><span>I have read and agree to the Terms of Service.</span></label>
+<label class="terms-check"><input type="checkbox" id="cookiesCheckbox"><span>I understand and accept the use of essential cookies and browser storage described above.</span></label>
 <button class="primary welcome-accept" onclick="acceptWelcomeTerms()">Accept and continue</button>
 <p id="welcomeError"></p>
 </div>
@@ -467,49 +379,32 @@ const SUPABASE_KEY="sb_publishable_QHVthJDCONjv8dd3BSvVrg_upWNMCwB";
 const OWNER_EMAIL="romanzegarek67@gmail.com";
 const supabase=createClient(SUPABASE_URL,SUPABASE_KEY);
 
-let currentUser=null;
-let currentVideo=null;
-let currentProfileId=null;
-let videos=[];
-let profiles={};
-let ownerIds=new Set();
-let bannedIds=new Set();
-let currentLikes=[];
-let comments=[];
-let notifications=[];
-
+let currentUser=null,currentVideo=null,currentProfileId=null;
+let videos=[],profiles={},ownerIds=new Set(),bannedIds=new Set();
+let currentLikes=[],comments=[],notifications=[];
+let currentSubscription=false;
 const el=id=>document.getElementById(id);
 
-/* TERMS AND COOKIES */
+/* TERMS */
 const TERMS_VERSION='gdtube-terms-v1';
-
 function checkWelcomeTerms(){
-const accepted=localStorage.getItem(TERMS_VERSION);
-if(accepted!=='accepted'){
-el('welcomeModal').classList.add('show');
+if(localStorage.getItem(TERMS_VERSION)!=='accepted')el('welcomeModal').classList.add('show');
 }
-}
-
 window.acceptWelcomeTerms=function(){
-const terms=el('termsCheckbox').checked;
-const cookies=el('cookiesCheckbox').checked;
-const error=el('welcomeError');
-
-if(!terms||!cookies){
-error.textContent='Please accept both the Terms of Service and Cookie Policy.';
+if(!el('termsCheckbox').checked||!el('cookiesCheckbox').checked){
+el('welcomeError').textContent='Please accept both the Terms of Service and Cookie Policy.';
 return;
 }
-
 localStorage.setItem(TERMS_VERSION,'accepted');
 el('welcomeModal').classList.remove('show');
 };
-
 window.showTermsAgain=function(){
 el('termsCheckbox').checked=false;
 el('cookiesCheckbox').checked=false;
 el('welcomeError').textContent='';
 el('welcomeModal').classList.add('show');
 };
+checkWelcomeTerms();
 
 /* THEME */
 function applyTheme(){
@@ -517,33 +412,19 @@ const theme=localStorage.getItem('gdtube-theme')||'light';
 document.body.classList.toggle('dark-mode',theme==='dark');
 if(el('themeSelect'))el('themeSelect').value=theme;
 }
-window.changeTheme=function(theme){
+window.changeTheme=theme=>{
 localStorage.setItem('gdtube-theme',theme);
 applyTheme();
 };
 applyTheme();
 
-/* START TERMS SCREEN */
-checkWelcomeTerms();
+function isOwnerAccount(){return currentUser?.email?.toLowerCase()===OWNER_EMAIL}
+function isOwnerId(id){return ownerIds.has(id)||(currentUser?.id===id&&isOwnerAccount())}
+function username(id){return profiles[id]?.username||'Unknown user'}
+function avatarUrl(profile){return profile?.avatar_url||'https://www.gravatar.com/avatar/00000000000000000000000000000000?d=mp'}
+function getVideoUrl(path){return supabase.storage.from('videos').getPublicUrl(path).data.publicUrl}
+function formatDate(date){return date?new Date(date).toLocaleDateString('en-US'):''}
 
-function isOwnerAccount(){
-return currentUser?.email?.toLowerCase()===OWNER_EMAIL;
-}
-function isOwnerId(id){
-return ownerIds.has(id)||(currentUser?.id===id&&isOwnerAccount());
-}
-function username(id){
-return profiles[id]?.username||'Unknown user';
-}
-function avatarUrl(profile){
-return profile?.avatar_url||'https://www.gravatar.com/avatar/00000000000000000000000000000000?d=mp';
-}
-function getVideoUrl(path){
-return supabase.storage.from('videos').getPublicUrl(path).data.publicUrl;
-}
-function formatDate(date){
-return date?new Date(date).toLocaleDateString('en-US'):'';
-}
 function setCrown(wrap,id){
 if(!wrap)return;
 wrap.querySelectorAll('.owner-crown').forEach(x=>x.remove());
@@ -558,18 +439,16 @@ function setNameWithCrown(element,id){
 element.textContent=username(id)+(isOwnerId(id)?' 👑':'');
 }
 
-/* STOP VIDEO */
+/* STOP PLAYER */
 function stopWatchPlayer(){
 const player=el('watchPlayer');
 if(!player)return;
 player.pause();
-try{player.currentTime=0;}catch(e){}
+try{player.currentTime=0}catch(e){}
 player.removeAttribute('src');
 player.load();
 }
-document.addEventListener('visibilitychange',()=>{
-if(document.hidden)stopWatchPlayer();
-});
+document.addEventListener('visibilitychange',()=>{if(document.hidden)stopWatchPlayer()});
 window.addEventListener('pagehide',stopWatchPlayer);
 
 /* MENUS */
@@ -577,9 +456,7 @@ window.toggleAccountMenu=()=>{
 const m=el('accountMenu');
 m.style.display=m.style.display==='block'?'none':'block';
 };
-window.closeAccountMenu=()=>{
-el('accountMenu').style.display='none';
-};
+window.closeAccountMenu=()=>el('accountMenu').style.display='none';
 window.toggleNotifications=()=>{
 const panel=el('notificationPanel');
 const opening=panel.style.display!=='block';
@@ -588,9 +465,7 @@ if(opening)loadNotifications();
 };
 document.addEventListener('click',e=>{
 if(!e.target.closest('#accountArea'))closeAccountMenu();
-if(!e.target.closest('#notificationPanel')&&!e.target.closest('#notificationButton')){
-el('notificationPanel').style.display='none';
-}
+if(!e.target.closest('#notificationPanel')&&!e.target.closest('#notificationButton'))el('notificationPanel').style.display='none';
 });
 
 /* NAVIGATION */
@@ -599,72 +474,54 @@ if(page!=='watch')stopWatchPlayer();
 document.querySelectorAll('.page').forEach(s=>s.classList.remove('active'));
 const target=el('page-'+page);
 if(target)target.classList.add('active');
-
 document.querySelectorAll('.sidebar button').forEach(b=>b.classList.remove('active'));
 const nav=el('nav-'+page);
 if(nav)nav.classList.add('active');
 
 if(['home','all','newest','mine'].includes(page))renderVideos();
-if(page==='channels')renderChannels();
-if(page==='home')renderChannels();
-
+if(page==='channels'||page==='home')renderChannels();
+if(page==='subscriptions')loadSubscriptionVideos();
 if(page==='mine'&&!currentUser)alert('Please sign in first.');
-
 if(page==='upload'&&!currentUser){
 alert('Please sign in first.');
 showPage('home');
 openAuth();
 }
-
 if(page==='profile'&&currentProfileId)renderProfile(currentProfileId);
 };
 
-/* AUTHENTICATION */
+/* AUTH */
 window.openAuth=()=>el('authModal').classList.add('show');
 window.closeAuth=()=>el('authModal').classList.remove('show');
-
 window.login=async function(){
-const email=el('authEmail').value.trim();
-const password=el('authPassword').value;
+const email=el('authEmail').value.trim(),password=el('authPassword').value;
 const {error}=await supabase.auth.signInWithPassword({email,password});
 el('authMessage').textContent=error?error.message:'Signed in successfully!';
 };
 window.register=async function(){
-const email=el('authEmail').value.trim();
-const password=el('authPassword').value;
-if(password.length<6){
-el('authMessage').textContent='Password must be at least 6 characters long.';
-return;
-}
+const email=el('authEmail').value.trim(),password=el('authPassword').value;
+if(password.length<6){el('authMessage').textContent='Password must be at least 6 characters long.';return}
 const {error}=await supabase.auth.signUp({email,password});
 el('authMessage').textContent=error?error.message:'Account created! Check your email if verification is required.';
 };
 window.logout=async function(){
 const {error}=await supabase.auth.signOut();
-if(error){alert(error.message);return;}
-closeAuth();
-closeAccountMenu();
+if(error){alert(error.message);return}
+closeAuth();closeAccountMenu();
 };
 
 /* NOTIFICATIONS */
 async function createNotification(recipientId,videoId,type,message){
 if(!currentUser||!recipientId||recipientId===currentUser.id)return;
-const {error}=await supabase.from('notifications').insert({
-user_id:recipientId,
-actor_id:currentUser.id,
-video_id:String(videoId),
-type,
-message
-});
+const payload={user_id:recipientId,actor_id:currentUser.id,type,message};
+if(videoId!==null&&videoId!==undefined)payload.video_id=String(videoId);
+const {error}=await supabase.from('notifications').insert(payload);
 if(error)console.error('Failed to create notification:',error);
 }
-
 function renderNotifications(){
 const list=el('notificationsList');
 list.innerHTML='';
-if(!notifications.length){
-list.innerHTML='<p class="empty">No notifications.</p>';
-}
+if(!notifications.length)list.innerHTML='<p class="empty">No notifications.</p>';
 notifications.forEach(n=>{
 const item=document.createElement('div');
 item.className='notification-item'+(!n.is_read?' unread':'');
@@ -680,69 +537,56 @@ const unread=notifications.filter(n=>!n.is_read).length;
 el('notificationCount').textContent=unread>99?'99+':unread;
 el('notificationCount').style.display=unread?'inline-block':'none';
 }
-
 window.loadNotifications=async function(){
 if(!currentUser)return;
-const {data,error}=await supabase
-.from('notifications')
-.select('*')
-.eq('user_id',currentUser.id)
-.order('created_at',{ascending:false})
-.limit(40);
-if(error){
-console.error('Notifications error:',error);
-return;
-}
+const {data,error}=await supabase.from('notifications').select('*')
+.eq('user_id',currentUser.id).order('created_at',{ascending:false}).limit(40);
+if(error){console.error('Notifications error:',error);return}
 notifications=data||[];
 renderNotifications();
 };
-
 async function openNotification(n){
 if(!n.is_read){
-const {error}=await supabase.from('notifications')
-.update({is_read:true}).eq('id',n.id);
+const {error}=await supabase.from('notifications').update({is_read:true}).eq('id',n.id);
 if(error)console.error(error);
 n.is_read=true;
 renderNotifications();
 }
 el('notificationPanel').style.display='none';
+if(n.type==='subscription'&&n.actor_id){
+openProfile(n.actor_id);
+return;
+}
 if(n.video_id){
 const video=videos.find(v=>String(v.id)===String(n.video_id));
 if(video)openVideo(video.id);
 }
 }
-
 window.markAllNotificationsRead=async function(){
 if(!currentUser)return;
-const {error}=await supabase.from('notifications')
-.update({is_read:true})
-.eq('user_id',currentUser.id)
-.eq('is_read',false);
-if(error){alert(error.message);return;}
+const {error}=await supabase.from('notifications').update({is_read:true})
+.eq('user_id',currentUser.id).eq('is_read',false);
+if(error){alert(error.message);return}
 notifications=notifications.map(n=>({...n,is_read:true}));
 renderNotifications();
 };
 
-/* ACCOUNT STATE */
+/* AUTH STATE */
 async function updateAuth(){
 const {data}=await supabase.auth.getUser();
 currentUser=data.user;
-
 if(currentUser){
 const {data:banned,error:banCheckError}=await supabase.rpc('is_current_user_banned');
-if(banCheckError){
-console.error('Could not check ban status:',banCheckError);
-}else if(banned===true){
+if(banCheckError)console.error('Could not check ban status:',banCheckError);
+else if(banned===true){
 alert('Your account has been banned from ChłopakiGDTube.');
 await supabase.auth.signOut();
 currentUser=null;
 }
 }
-
 el('signInButton').style.display=currentUser?'none':'block';
 el('accountArea').style.display=currentUser?'block':'none';
 el('notificationButton').style.display=currentUser?'block':'none';
-
 if(currentUser){
 await loadOrCreateProfile();
 const p=profiles[currentUser.id];
@@ -756,69 +600,50 @@ el('accountMenu').style.display='none';
 el('notificationPanel').style.display='none';
 notifications=[];
 renderNotifications();
-ownerIds.clear();
-bannedIds.clear();
+ownerIds.clear();bannedIds.clear();
 }
 renderVideos();
 renderChannels();
 }
-supabase.auth.onAuthStateChange(()=>{
-setTimeout(updateAuth,0);
-});
+supabase.auth.onAuthStateChange(()=>setTimeout(updateAuth,0));
 
 /* PROFILES */
 async function loadOrCreateProfile(){
 if(!currentUser)return;
-const {data,error}=await supabase.from('profiles')
-.select('*').eq('id',currentUser.id).maybeSingle();
-if(error){console.error(error);return;}
+const {data,error}=await supabase.from('profiles').select('*').eq('id',currentUser.id).maybeSingle();
+if(error){console.error(error);return}
 if(!data){
 const defaultName=currentUser.email?.split('@')[0]||'User';
-const {error:insertError}=await supabase.from('profiles')
-.insert({id:currentUser.id,username:defaultName,bio:''});
+const {error:insertError}=await supabase.from('profiles').insert({id:currentUser.id,username:defaultName,bio:''});
 if(insertError)console.error(insertError);
 }
 await loadProfiles();
 }
-
 async function loadProfiles(){
 const {data,error}=await supabase.from('profiles').select('*');
-if(error){console.error(error);return;}
-profiles={};
-ownerIds=new Set();
+if(error){console.error(error);return}
+profiles={};ownerIds=new Set();
 (data||[]).forEach(p=>profiles[p.id]=p);
-
 await Promise.all((data||[]).map(async p=>{
-const {data:result,error:rpcError}=await supabase.rpc(
-'is_site_owner',{p_user_id:p.id}
-);
+const {data:result,error:rpcError}=await supabase.rpc('is_site_owner',{p_user_id:p.id});
 if(!rpcError&&result===true)ownerIds.add(p.id);
 }));
-
 if(currentUser&&isOwnerAccount()){
 ownerIds.add(currentUser.id);
-const {data:bans,error:banError}=await supabase
-.from('banned_users').select('user_id');
+const {data:bans,error:banError}=await supabase.from('banned_users').select('user_id');
 bannedIds=new Set();
 if(!banError)(bans||[]).forEach(b=>bannedIds.add(b.user_id));
 else console.error('Could not load ban list:',banError);
 }
-
-if(currentUser){
-const p=profiles[currentUser.id];
-if(p){
-el('headerAvatar').src=avatarUrl(p);
+if(currentUser&&profiles[currentUser.id]){
+el('headerAvatar').src=avatarUrl(profiles[currentUser.id]);
 setCrown(el('headerAvatarWrap'),currentUser.id);
 setNameWithCrown(el('menuUsername'),currentUser.id);
 }
+renderVideos();renderChannels();
 }
-
-renderVideos();
-renderChannels();
-}
-
 window.showMyProfile=function(){
-if(!currentUser){openAuth();return;}
+if(!currentUser){openAuth();return}
 openProfile(currentUser.id);
 };
 window.openProfile=async function(id){
@@ -829,13 +654,125 @@ showPage('profile');
 await renderProfile(id);
 };
 
+/* SUBSCRIPTIONS */
+async function getSubscriberCount(channelId){
+const {count,error}=await supabase.from('subscriptions').select('*',{count:'exact',head:true}).eq('channel_id',channelId);
+if(error){console.error('Subscriber count error:',error);return 0}
+return count||0;
+}
+async function getSubscriptionStatus(channelId){
+if(!currentUser||!channelId||currentUser.id===channelId)return false;
+const {data,error}=await supabase.from('subscriptions').select('id')
+.eq('subscriber_id',currentUser.id).eq('channel_id',channelId).maybeSingle();
+if(error){console.error('Subscription status error:',error);return false}
+return !!data;
+}
+async function refreshProfileSubscription(){
+if(!currentProfileId)return;
+const id=currentProfileId;
+const count=await getSubscriberCount(id);
+el('profileSubscriberCount').textContent=count.toLocaleString('en-US')+' subscribers';
+const button=el('subscribeButton');
+if(!currentUser||currentUser.id===id){
+button.style.display='none';
+currentSubscription=false;
+return;
+}
+button.style.display='inline-block';
+currentSubscription=await getSubscriptionStatus(id);
+button.textContent=currentSubscription?'✓ Subscribed':'Subscribe';
+button.className=currentSubscription?'subscribed-button sub-button':'primary sub-button';
+}
+window.toggleSubscription=async function(){
+if(!currentUser){openAuth();return}
+if(!currentProfileId||currentProfileId===currentUser.id)return;
+const button=el('subscribeButton');
+button.disabled=true;
+if(currentSubscription){
+const {error}=await supabase.from('subscriptions').delete()
+.eq('subscriber_id',currentUser.id).eq('channel_id',currentProfileId);
+if(error){alert('Could not unsubscribe: '+error.message);button.disabled=false;return}
+currentSubscription=false;
+}else{
+const {error}=await supabase.from('subscriptions').insert({
+subscriber_id:currentUser.id,channel_id:currentProfileId
+});
+if(error){alert('Could not subscribe: '+error.message);button.disabled=false;return}
+currentSubscription=true;
+await createNotification(
+currentProfileId,null,'subscription',
+username(currentUser.id)+' subscribed to your channel!'
+);
+}
+button.disabled=false;
+await refreshProfileSubscription();
+await renderMySubscribers(currentProfileId);
+renderChannels();
+};
+async function renderMySubscribers(profileId){
+const section=el('mySubscribersSection');
+const list=el('mySubscribersList');
+if(!currentUser||currentUser.id!==profileId){
+section.style.display='none';
+return;
+}
+section.style.display='block';
+list.innerHTML='<p class="empty">Loading subscribers...</p>';
+const {data,error}=await supabase.from('subscriptions')
+.select('subscriber_id,created_at')
+.eq('channel_id',profileId)
+.order('created_at',{ascending:false});
+if(error){list.textContent='Could not load subscribers: '+error.message;return}
+list.innerHTML='';
+if(!data||!data.length){
+list.innerHTML='<p class="empty">You do not have any subscribers yet.</p>';
+return;
+}
+data.forEach(row=>{
+const p=profiles[row.subscriber_id];
+if(!p)return;
+const item=document.createElement('div');
+item.className='subscriber-row';
+const wrap=document.createElement('span');
+wrap.className='avatar-wrap';
+const img=document.createElement('img');
+img.src=avatarUrl(p);
+img.alt='Profile';
+wrap.appendChild(img);
+setCrown(wrap,row.subscriber_id);
+const name=document.createElement('strong');
+name.textContent=username(row.subscriber_id)+(isOwnerId(row.subscriber_id)?' 👑':'');
+item.append(wrap,name);
+item.onclick=()=>openProfile(row.subscriber_id);
+list.appendChild(item);
+});
+if(!list.children.length)list.innerHTML='<p class="empty">No subscriber profiles found.</p>';
+}
+window.loadSubscriptionVideos=async function(){
+const container=el('subscriptionVideos');
+if(!currentUser){
+container.innerHTML='<p class="empty">Please sign in to see your subscriptions.</p>';
+return;
+}
+container.innerHTML='<p class="empty">Loading subscriptions...</p>';
+const {data,error}=await supabase.from('subscriptions')
+.select('channel_id').eq('subscriber_id',currentUser.id);
+if(error){container.innerHTML='<p class="empty">Could not load subscriptions: '+error.message+'</p>';return}
+const ids=(data||[]).map(x=>x.channel_id);
+if(!ids.length){
+container.innerHTML='<p class="empty">You have not subscribed to any channels yet. Visit Channels to find creators!</p>';
+return;
+}
+const list=videos.filter(v=>ids.includes(v.user_id))
+.sort((a,b)=>new Date(b.created_at)-new Date(a.created_at));
+renderCardsInto('subscriptionVideos',list);
+};
+
+/* PROFILE PAGE */
 async function renderProfile(id){
 if(!profiles[id])await loadProfiles();
 const p=profiles[id];
-if(!p){
-el('profileUsername').textContent='User not found';
-return;
-}
+if(!p){el('profileUsername').textContent='User not found';return}
 el('profileAvatar').src=avatarUrl(p);
 setCrown(el('profileAvatarWrap'),id);
 setNameWithCrown(el('profileUsername'),id);
@@ -857,136 +794,91 @@ el('editUsername').value=p.username||'';
 el('editBio').value=p.bio||'';
 }
 renderCardsInto('profileVideos',videos.filter(v=>v.user_id===id));
+await refreshProfileSubscription();
+await renderMySubscribers(id);
 }
 
-/* CHANNEL DIRECTORY */
+/* CHANNELS */
 function createChannelCard(profile){
 const card=document.createElement('div');
 card.className='channel-card';
-
-const avatarWrap=document.createElement('span');
-avatarWrap.className='avatar-wrap';
-
-const avatar=document.createElement('img');
-avatar.src=avatarUrl(profile);
-avatar.alt='Channel avatar';
-
-avatarWrap.appendChild(avatar);
-setCrown(avatarWrap,profile.id);
-
+const wrap=document.createElement('span');
+wrap.className='avatar-wrap';
+const img=document.createElement('img');
+img.src=avatarUrl(profile);img.alt='Channel avatar';
+wrap.appendChild(img);setCrown(wrap,profile.id);
 const name=document.createElement('h3');
 name.textContent=username(profile.id)+(isOwnerId(profile.id)?' 👑':'');
-
 const bio=document.createElement('p');
 bio.textContent=profile.bio||'No channel description.';
-
-const videoCount=document.createElement('p');
-const count=videos.filter(v=>v.user_id===profile.id).length;
-videoCount.className='channel-count';
-videoCount.textContent=count+' videos';
-
+const count=document.createElement('p');
+count.className='channel-count';
+count.textContent=videos.filter(v=>v.user_id===profile.id).length+' videos';
+const subCount=document.createElement('p');
+subCount.className='channel-count';
+subCount.textContent='Loading subscribers...';
+getSubscriberCount(profile.id).then(n=>subCount.textContent=n+' subscribers');
 const button=document.createElement('button');
-button.className='primary';
-button.textContent='View channel';
-
-card.append(avatarWrap,name,bio,videoCount,button);
-
-card.onclick=()=>{
-openProfile(profile.id);
-};
-
+button.className='primary';button.textContent='View channel';
+card.append(wrap,name,bio,count,subCount,button);
+card.onclick=()=>openProfile(profile.id);
 return card;
 }
-
 window.renderChannels=function(){
-const list=el('channelsList');
-const recommended=el('recommendedChannels');
-
+const list=el('channelsList'),recommended=el('recommendedChannels');
 if(!list||!recommended)return;
-
 const search=el('channelSearch')?.value.toLowerCase().trim()||'';
 const allProfiles=Object.values(profiles);
-
-const filtered=allProfiles.filter(p=>
-(p.username||'').toLowerCase().includes(search)||
-(p.bio||'').toLowerCase().includes(search)
-);
-
+const filtered=allProfiles.filter(p=>(p.username||'').toLowerCase().includes(search)||(p.bio||'').toLowerCase().includes(search));
 list.innerHTML='';
-
-if(!filtered.length){
-list.innerHTML='<p class="empty">No channels found.</p>';
-}else{
-filtered.forEach(p=>{
-list.appendChild(createChannelCard(p));
-});
-}
-
+if(!filtered.length)list.innerHTML='<p class="empty">No channels found.</p>';
+else filtered.forEach(p=>list.appendChild(createChannelCard(p)));
 recommended.innerHTML='';
-
-const suggestions=allProfiles
-.filter(p=>p.id!==currentUser?.id)
-.map(p=>({
-profile:p,
-count:videos.filter(v=>v.user_id===p.id).length
-}))
-.sort((a,b)=>b.count-a.count)
-.slice(0,5);
-
-if(!suggestions.length){
-recommended.innerHTML='<p class="empty">No recommended channels yet.</p>';
-}else{
-suggestions.forEach(item=>{
-recommended.appendChild(createChannelCard(item.profile));
-});
-}
+const suggestions=allProfiles.filter(p=>p.id!==currentUser?.id)
+.map(p=>({profile:p,count:videos.filter(v=>v.user_id===p.id).length}))
+.sort((a,b)=>b.count-a.count).slice(0,5);
+if(!suggestions.length)recommended.innerHTML='<p class="empty">No recommended channels yet.</p>';
+else suggestions.forEach(item=>recommended.appendChild(createChannelCard(item.profile)));
 };
 
-/* USER BANNING */
+/* BANNING */
 window.toggleUserBan=async function(){
-if(!isOwnerAccount()||!currentProfileId){
-alert('You do not have permission to do this.');return;
-}
+if(!isOwnerAccount()||!currentProfileId){alert('You do not have permission to do this.');return}
 const id=currentProfileId;
-if(isOwnerId(id)){alert('You cannot ban the site owner.');return;}
+if(isOwnerId(id)){alert('You cannot ban the site owner.');return}
 const isBanned=bannedIds.has(id);
 if(isBanned){
 if(!confirm('Are you sure you want to unban this user?'))return;
 const {error}=await supabase.from('banned_users').delete().eq('user_id',id);
-if(error){alert('Could not unban user: '+error.message);return;}
-bannedIds.delete(id);
-alert('User has been unbanned!');
+if(error){alert('Could not unban user: '+error.message);return}
+bannedIds.delete(id);alert('User has been unbanned!');
 }else{
 if(!confirm('Are you sure you want to ban this user?'))return;
-const {error}=await supabase.from('banned_users').insert({
-user_id:id,banned_by:currentUser.id,reason:'Banned by the site owner'
-});
-if(error){alert('Could not ban user: '+error.message);return;}
-bannedIds.add(id);
-alert('User has been banned!');
+const {error}=await supabase.from('banned_users').insert({user_id:id,banned_by:currentUser.id,reason:'Banned by the site owner'});
+if(error){alert('Could not ban user: '+error.message);return}
+bannedIds.add(id);alert('User has been banned!');
 }
 await renderProfile(id);
 };
 
+/* EDIT PROFILE */
 window.saveProfile=async function(){
 if(!currentUser)return;
 const newUsername=el('editUsername').value.trim();
 const bio=el('editBio').value.trim();
 const file=el('avatarFile').files[0];
-if(!newUsername){alert('Please enter a username.');return;}
+if(!newUsername){alert('Please enter a username.');return}
 let avatar_url=profiles[currentUser.id]?.avatar_url||null;
 if(file){
-if(!file.type.startsWith('image/')){alert('Please choose an image.');return;}
+if(!file.type.startsWith('image/')){alert('Please choose an image.');return}
 const ext=file.name.split('.').pop();
 const path=currentUser.id+'/'+crypto.randomUUID()+'.'+ext;
 const {error:upErr}=await supabase.storage.from('avatars').upload(path,file,{upsert:true});
-if(upErr){alert(upErr.message);return;}
+if(upErr){alert(upErr.message);return}
 avatar_url=supabase.storage.from('avatars').getPublicUrl(path).data.publicUrl;
 }
-const {error}=await supabase.from('profiles').upsert({
-id:currentUser.id,username:newUsername,bio,avatar_url
-});
-if(error){alert(error.message);return;}
+const {error}=await supabase.from('profiles').upsert({id:currentUser.id,username:newUsername,bio,avatar_url});
+if(error){alert(error.message);return}
 await loadProfiles();
 await renderProfile(currentUser.id);
 renderChannels();
@@ -995,233 +887,124 @@ alert('Profile updated!');
 
 /* VIDEOS */
 async function loadVideos(){
-const {data,error}=await supabase.from('videos')
-.select('*').order('created_at',{ascending:false});
-if(error){console.error(error);alert('Could not load videos: '+error.message);return;}
+const {data,error}=await supabase.from('videos').select('*').order('created_at',{ascending:false});
+if(error){console.error(error);alert('Could not load videos: '+error.message);return}
 videos=data||[];
 await loadProfiles();
-renderVideos();
-renderChannels();
+renderVideos();renderChannels();
 }
-
 function createCard(video){
 const card=document.createElement('div');
 card.className='video-card';
 const player=document.createElement('video');
 player.src=getVideoUrl(video.storage_path);
-player.muted=true;
-player.preload='metadata';
-player.playsInline=true;
-
-const info=document.createElement('div');
-info.className='video-info';
-
-const avatarWrap=document.createElement('span');
-avatarWrap.className='avatar-wrap video-card-avatar';
-
-const avatar=document.createElement('img');
-avatar.src=avatarUrl(profiles[video.user_id]);
-avatar.alt='Profile';
-avatarWrap.appendChild(avatar);
-setCrown(avatarWrap,video.user_id);
-
-const text=document.createElement('div');
-text.className='video-info-text';
-
-const title=document.createElement('h3');
-title.textContent=video.title;
-
-const author=document.createElement('p');
-author.textContent=username(video.user_id)+(isOwnerId(video.user_id)?' 👑':'');
-
-const views=document.createElement('p');
-views.textContent=Number(video.views||0).toLocaleString('en-US')+' views';
-
-text.append(title,author,views);
-info.append(avatarWrap,text);
-card.append(player,info);
+player.muted=true;player.preload='metadata';player.playsInline=true;
+const info=document.createElement('div');info.className='video-info';
+const wrap=document.createElement('span');wrap.className='avatar-wrap video-card-avatar';
+const avatar=document.createElement('img');avatar.src=avatarUrl(profiles[video.user_id]);avatar.alt='Profile';
+wrap.appendChild(avatar);setCrown(wrap,video.user_id);
+const text=document.createElement('div');text.className='video-info-text';
+const title=document.createElement('h3');title.textContent=video.title;
+const author=document.createElement('p');author.textContent=username(video.user_id)+(isOwnerId(video.user_id)?' 👑':'');
+const views=document.createElement('p');views.textContent=Number(video.views||0).toLocaleString('en-US')+' views';
+text.append(title,author,views);info.append(wrap,text);card.append(player,info);
 card.onclick=()=>openVideo(video.id);
-
 return card;
 }
-
 function renderCardsInto(containerId,list){
-const c=el(containerId);
-c.innerHTML='';
-if(!list.length){c.innerHTML='<p class="empty">No videos found.</p>';return;}
+const c=el(containerId);c.innerHTML='';
+if(!list.length){c.innerHTML='<p class="empty">No videos found.</p>';return}
 list.forEach(v=>c.appendChild(createCard(v)));
 }
-
 window.renderVideos=function(){
 const q=el('searchInput').value.toLowerCase().trim();
-
-const filtered=videos.filter(v=>
-(v.title||'').toLowerCase().includes(q)||
-(v.description||'').toLowerCase().includes(q)||
-username(v.user_id).toLowerCase().includes(q)
-);
-
+const filtered=videos.filter(v=>(v.title||'').toLowerCase().includes(q)||(v.description||'').toLowerCase().includes(q)||username(v.user_id).toLowerCase().includes(q));
 renderCardsInto('homeVideos',filtered);
 renderCardsInto('allVideos',filtered);
 renderCardsInto('newestVideos',[...filtered].sort((a,b)=>new Date(b.created_at)-new Date(a.created_at)));
 renderCardsInto('myVideos',currentUser?filtered.filter(v=>v.user_id===currentUser.id):[]);
 };
 
-/* UPLOAD VIDEOS */
+/* UPLOAD */
 window.uploadVideo=async function(){
-if(!currentUser){openAuth();return;}
-const title=el('uploadTitle').value.trim();
-const description=el('uploadDescription').value.trim();
-const file=el('uploadFile').files[0];
-
-if(!title||!file){alert('Enter a title and choose a video.');return;}
-if(!['video/mp4','video/webm','video/ogg'].includes(file.type)){
-alert('Only MP4, WebM and OGG videos are allowed.');return;
-}
-if(file.size>50*1024*1024){alert('The maximum file size is 50 MB.');return;}
-
+if(!currentUser){openAuth();return}
+const title=el('uploadTitle').value.trim(),description=el('uploadDescription').value.trim(),file=el('uploadFile').files[0];
+if(!title||!file){alert('Enter a title and choose a video.');return}
+if(!['video/mp4','video/webm','video/ogg'].includes(file.type)){alert('Only MP4, WebM and OGG videos are allowed.');return}
+if(file.size>50*1024*1024){alert('The maximum file size is 50 MB.');return}
 const ext=file.name.split('.').pop().toLowerCase();
 const path=currentUser.id+'/'+crypto.randomUUID()+'.'+ext;
 const button=document.querySelector('#page-upload .primary');
-button.disabled=true;
-button.textContent='Uploading...';
-
+button.disabled=true;button.textContent='Uploading...';
 const {error:upErr}=await supabase.storage.from('videos').upload(path,file);
-if(upErr){
-alert(upErr.message);
-button.disabled=false;
-button.textContent='Upload video';
-return;
-}
-
-const {error}=await supabase.from('videos').insert({
-user_id:currentUser.id,title,description,storage_path:path
-});
-
+if(upErr){alert(upErr.message);button.disabled=false;button.textContent='Upload video';return}
+const {error}=await supabase.from('videos').insert({user_id:currentUser.id,title,description,storage_path:path});
 if(error){
 await supabase.storage.from('videos').remove([path]);
-alert(error.message);
-button.disabled=false;
-button.textContent='Upload video';
-return;
+alert(error.message);button.disabled=false;button.textContent='Upload video';return;
 }
-
-el('uploadTitle').value='';
-el('uploadDescription').value='';
-el('uploadFile').value='';
-button.disabled=false;
-button.textContent='Upload video';
-
-await loadVideos();
-showPage('all');
-alert('Video uploaded successfully!');
+el('uploadTitle').value='';el('uploadDescription').value='';el('uploadFile').value='';
+button.disabled=false;button.textContent='Upload video';
+await loadVideos();showPage('all');alert('Video uploaded successfully!');
 };
 
-/* WATCH VIDEOS */
+/* WATCH */
 window.openVideo=async function(id){
 const video=videos.find(v=>String(v.id)===String(id));
 if(!video)return;
-
-stopWatchPlayer();
-currentVideo=video;
-
-const {data:newViews,error:viewError}=await supabase.rpc(
-'increment_video_views',{p_video_id:video.id}
-);
-
+stopWatchPlayer();currentVideo=video;
+const {data:newViews,error:viewError}=await supabase.rpc('increment_video_views',{p_video_id:video.id});
 if(!viewError&&newViews!==null)video.views=newViews;
 else if(viewError)console.error('Could not increase view count:',viewError);
-
 location.hash='video/'+id;
-await displayVideo(video);
-renderVideos();
+await displayVideo(video);renderVideos();
 };
-
 async function displayVideo(video){
 currentVideo=video;
 const canDelete=currentUser&&(video.user_id===currentUser.id||isOwnerAccount());
-
 el('deleteVideoButton').style.display=canDelete?'inline-block':'none';
 el('deleteVideoButton').disabled=false;
 el('deleteVideoButton').textContent='🗑️ Delete video';
-
 const player=el('watchPlayer');
-player.pause();
-player.src=getVideoUrl(video.storage_path);
-player.load();
-
+player.pause();player.src=getVideoUrl(video.storage_path);player.load();
 el('watchTitle').textContent=video.title;
 el('watchDate').textContent=formatDate(video.created_at);
 el('watchViews').textContent=Number(video.views||0).toLocaleString('en-US')+' views';
-
 setNameWithCrown(el('watchAuthor'),video.user_id);
 el('watchAuthor').dataset.userId=video.user_id;
-
 el('watchAvatar').src=avatarUrl(profiles[video.user_id]);
 setCrown(el('watchAvatarWrap'),video.user_id);
-
 el('watchDescription').textContent=video.description||'No description.';
-
 showPage('watch');
-await loadLikes();
-await loadComments();
+await loadLikes();await loadComments();
 }
-
 window.openAuthorProfile=function(){
 const id=el('watchAuthor').dataset.userId;
 if(id)openProfile(id);
 };
 
-/* DELETE VIDEOS */
+/* DELETE VIDEO */
 window.deleteVideo=async function(){
-if(!currentUser||!currentVideo){alert('Please sign in first.');return;}
-
+if(!currentUser||!currentVideo){alert('Please sign in first.');return}
 const canDelete=currentVideo.user_id===currentUser.id||isOwnerAccount();
-if(!canDelete){alert('You do not have permission to delete this video.');return;}
-
+if(!canDelete){alert('You do not have permission to delete this video.');return}
 if(!confirm('Are you sure you want to permanently delete this video?'))return;
-
-const video=currentVideo;
-const button=el('deleteVideoButton');
-button.disabled=true;
-button.textContent='Deleting...';
-
+const video=currentVideo,button=el('deleteVideoButton');
+button.disabled=true;button.textContent='Deleting...';
 const {error:commentsError}=await supabase.from('video_comments').delete().eq('video_id',video.id);
-if(commentsError){
-alert('Could not delete comments: '+commentsError.message);
-button.disabled=false;button.textContent='🗑️ Delete video';return;
-}
-
+if(commentsError){alert('Could not delete comments: '+commentsError.message);button.disabled=false;button.textContent='🗑️ Delete video';return}
 const {error:likesError}=await supabase.from('video_likes').delete().eq('video_id',video.id);
-if(likesError){
-alert('Could not delete likes: '+likesError.message);
-button.disabled=false;button.textContent='🗑️ Delete video';return;
-}
-
+if(likesError){alert('Could not delete likes: '+likesError.message);button.disabled=false;button.textContent='🗑️ Delete video';return}
 const {data,error}=await supabase.from('videos').delete().eq('id',video.id).select('id');
-if(error||!data||data.length===0){
-alert(error?.message||'Could not delete video.');
-button.disabled=false;button.textContent='🗑️ Delete video';return;
-}
-
+if(error||!data||data.length===0){alert(error?.message||'Could not delete video.');button.disabled=false;button.textContent='🗑️ Delete video';return}
 const {error:storageError}=await supabase.storage.from('videos').remove([video.storage_path]);
-
 videos=videos.filter(v=>String(v.id)!==String(video.id));
-currentVideo=null;
-stopWatchPlayer();
-
-el('commentsList').innerHTML='';
-el('commentInput').value='';
-el('likeCount').textContent='0 likes';
-el('likeButton').textContent='👍 Like';
-
-location.hash='';
-renderVideos();
-renderChannels();
-
+currentVideo=null;stopWatchPlayer();
+el('commentsList').innerHTML='';el('commentInput').value='';
+el('likeCount').textContent='0 likes';el('likeButton').textContent='👍 Like';
+location.hash='';renderVideos();renderChannels();
 if(currentProfileId)await renderProfile(currentProfileId);
 showPage('all');
-
 if(storageError)alert('The video was deleted from the database, but the file could not be deleted: '+storageError.message);
 else alert('Video deleted successfully!');
 };
@@ -1229,155 +1012,88 @@ else alert('Video deleted successfully!');
 /* LIKES */
 async function loadLikes(){
 if(!currentVideo)return;
-
-const {data,error}=await supabase.from('video_likes')
-.select('user_id').eq('video_id',currentVideo.id);
-
-if(error){console.error(error);return;}
-
+const {data,error}=await supabase.from('video_likes').select('user_id').eq('video_id',currentVideo.id);
+if(error){console.error(error);return}
 currentLikes=data||[];
 el('likeCount').textContent=currentLikes.length+' likes';
-
 const liked=currentUser&&currentLikes.some(x=>x.user_id===currentUser.id);
 el('likeButton').textContent=liked?'👍 Liked':'👍 Like';
 }
-
 window.toggleLike=async function(){
-if(!currentUser){openAuth();return;}
+if(!currentUser){openAuth();return}
 if(!currentVideo)return;
-
 const existing=currentLikes.find(x=>x.user_id===currentUser.id);
 let result;
-
 if(existing){
-result=await supabase.from('video_likes').delete()
-.eq('video_id',currentVideo.id).eq('user_id',currentUser.id);
+result=await supabase.from('video_likes').delete().eq('video_id',currentVideo.id).eq('user_id',currentUser.id);
 }else{
-result=await supabase.from('video_likes').insert({
-video_id:currentVideo.id,user_id:currentUser.id
-});
+result=await supabase.from('video_likes').insert({video_id:currentVideo.id,user_id:currentUser.id});
 }
-
-if(result.error){alert(result.error.message);return;}
-
+if(result.error){alert(result.error.message);return}
 if(!existing){
-await createNotification(
-currentVideo.user_id,
-currentVideo.id,
-'like',
-username(currentUser.id)+' liked your video: '+currentVideo.title
-);
+await createNotification(currentVideo.user_id,currentVideo.id,'like',username(currentUser.id)+' liked your video: '+currentVideo.title);
 }
-
 await loadLikes();
 };
 
 /* COMMENTS */
 async function loadComments(){
 if(!currentVideo)return;
-
-const {data,error}=await supabase.from('video_comments')
-.select('*').eq('video_id',currentVideo.id)
-.order('created_at',{ascending:true});
-
-if(error){console.error(error);return;}
-
+const {data,error}=await supabase.from('video_comments').select('*').eq('video_id',currentVideo.id).order('created_at',{ascending:true});
+if(error){console.error(error);return}
 comments=data||[];
-const c=el('commentsList');
-c.innerHTML='';
-
-if(!comments.length){
-c.innerHTML='<p class="empty">No comments yet.</p>';
-return;
-}
-
+const c=el('commentsList');c.innerHTML='';
+if(!comments.length){c.innerHTML='<p class="empty">No comments yet.</p>';return}
 comments.forEach(comment=>{
-const item=document.createElement('div');
-item.className='comment';
-
+const item=document.createElement('div');item.className='comment';
 const author=document.createElement('strong');
 setNameWithCrown(author,comment.user_id);
-author.style.cursor='pointer';
-author.onclick=()=>openProfile(comment.user_id);
-
-const date=document.createElement('small');
-date.textContent=formatDate(comment.created_at);
-
-const content=document.createElement('p');
-content.textContent=comment.content;
-
+author.style.cursor='pointer';author.onclick=()=>openProfile(comment.user_id);
+const date=document.createElement('small');date.textContent=formatDate(comment.created_at);
+const content=document.createElement('p');content.textContent=comment.content;
 item.append(author,date,content);
-
 if(currentUser&&currentUser.id===comment.user_id){
-const remove=document.createElement('button');
-remove.textContent='Delete';
-remove.onclick=()=>deleteComment(comment.id);
-item.appendChild(remove);
+const remove=document.createElement('button');remove.textContent='Delete';
+remove.onclick=()=>deleteComment(comment.id);item.appendChild(remove);
 }
-
 c.appendChild(item);
 });
 }
-
 window.sendComment=async function(){
-if(!currentUser){openAuth();return;}
+if(!currentUser){openAuth();return}
 if(!currentVideo)return;
-
 const content=el('commentInput').value.trim();
 if(!content)return;
-
-const {error}=await supabase.from('video_comments').insert({
-video_id:currentVideo.id,user_id:currentUser.id,content
-});
-
-if(error){alert(error.message);return;}
-
-await createNotification(
-currentVideo.user_id,
-currentVideo.id,
-'comment',
-username(currentUser.id)+' commented on your video: '+currentVideo.title
-);
-
+const {error}=await supabase.from('video_comments').insert({video_id:currentVideo.id,user_id:currentUser.id,content});
+if(error){alert(error.message);return}
+await createNotification(currentVideo.user_id,currentVideo.id,'comment',username(currentUser.id)+' commented on your video: '+currentVideo.title);
 el('commentInput').value='';
 await loadComments();
 };
-
 async function deleteComment(id){
-const {error}=await supabase.from('video_comments')
-.delete().eq('id',id).eq('user_id',currentUser.id);
-
-if(error){alert(error.message);return;}
+const {error}=await supabase.from('video_comments').delete().eq('id',id).eq('user_id',currentUser.id);
+if(error){alert(error.message);return}
 await loadComments();
 }
 
-/* PAGE URLS */
+/* HASH ROUTING */
 async function handleHash(){
 const hash=location.hash;
-
 if(hash.startsWith('#video/')){
 const id=hash.replace('#video/','');
 const video=videos.find(v=>String(v.id)===String(id));
 if(video&&currentVideo?.id!==video.id)await openVideoWithoutHistory(video);
-
 }else if(hash.startsWith('#profile/')){
 stopWatchPlayer();
 const id=hash.replace('#profile/','');
 currentProfileId=id;
 showPage('profile');
 await renderProfile(id);
-
-}else{
-stopWatchPlayer();
+}else stopWatchPlayer();
 }
-}
-
 async function openVideoWithoutHistory(video){
-stopWatchPlayer();
-currentVideo=video;
-await displayVideo(video);
+stopWatchPlayer();currentVideo=video;await displayVideo(video);
 }
-
 window.addEventListener('hashchange',handleHash);
 
 /* START */
