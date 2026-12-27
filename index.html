@@ -1,6 +1,6 @@
 
 <!DOCTYPE html>
-<html lang="pl">
+<html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -246,104 +246,104 @@ h2 {
     </div>
 
     <div class="search">
-        <input id="searchInput" placeholder="Szukaj filmów...">
-        <button onclick="searchVideos()">Szukaj</button>
+        <input id="searchInput" placeholder="Search videos...">
+        <button onclick="searchVideos()">Search</button>
     </div>
 
-    <button class="login-button" id="loginButton" onclick="openLogin()">Zaloguj się</button>
+    <button class="login-button" id="loginButton" onclick="openLogin()">Log in</button>
 </header>
 
 <div class="layout">
 
 <aside class="sidebar">
-    <button class="nav-button active" data-page="home" onclick="showPage('home')">⌂ Strona główna</button>
-    <button class="nav-button" data-page="all" onclick="showPage('all')">▶ Wszystkie filmy</button>
-    <button class="nav-button" data-page="newest" onclick="showPage('newest')">◷ Najnowsze</button>
-    <button class="nav-button" data-page="mine" onclick="showPage('mine')">♟ Moje filmy</button>
-    <button class="nav-button" data-page="profile" onclick="openMyProfile()">👤 Mój profil</button>
-    <button class="nav-button" data-page="upload" onclick="showPage('upload')">＋ Dodaj film</button>
+    <button class="nav-button active" data-page="home" onclick="showPage('home')">⌂ Home</button>
+    <button class="nav-button" data-page="all" onclick="showPage('all')">▶ All videos</button>
+    <button class="nav-button" data-page="newest" onclick="showPage('newest')">◷ Latest</button>
+    <button class="nav-button" data-page="mine" onclick="showPage('mine')">♟ My videos</button>
+    <button class="nav-button" data-page="profile" onclick="openMyProfile()">👤 My profile</button>
+    <button class="nav-button" data-page="upload" onclick="showPage('upload')">＋ Upload video</button>
 </aside>
 
 <main>
 
 <section class="page active" id="home">
-    <h2>Polecane filmy</h2>
+    <h2>Recommended videos</h2>
     <div class="videos" id="homeVideos"></div>
 </section>
 
 <section class="page" id="all">
-    <h2>Wszystkie filmy</h2>
+    <h2>All videos</h2>
     <div class="videos" id="allVideos"></div>
 </section>
 
 <section class="page" id="newest">
-    <h2>Najnowsze filmy</h2>
+    <h2>Latest videos</h2>
     <div class="videos" id="newestVideos"></div>
 </section>
 
 <section class="page" id="mine">
-    <h2>Moje filmy</h2>
+    <h2>My videos</h2>
     <div class="videos" id="myVideos"></div>
 </section>
 
 <section class="page" id="upload">
-    <h2>Dodaj film</h2>
+    <h2>Upload video</h2>
     <div class="upload-box">
-        <input id="videoTitle" placeholder="Tytuł filmu">
-        <textarea id="videoDescription" placeholder="Opis filmu"></textarea>
+        <input id="videoTitle" placeholder="Video title">
+        <textarea id="videoDescription" placeholder="Video description"></textarea>
         <input id="videoFile" type="file" accept="video/mp4,video/webm,video/ogg">
-        <button class="blue-button" onclick="uploadVideo()">Prześlij film</button>
+        <button class="blue-button" onclick="uploadVideo()">Upload video</button>
         <p id="uploadStatus"></p>
     </div>
 </section>
 
 <section class="page" id="watch">
     <div class="watch-content">
-        <button class="back-button" onclick="goBack()">← Wróć</button>
+        <button class="back-button" onclick="goBack()">← Back</button>
         <video id="watchPlayer" controls></video>
         <h2 id="watchTitle"></h2>
         <p id="watchAuthor"></p>
         <p id="watchDate"></p>
 
         <button class="like-button" id="likeButton" onclick="toggleLike()">
-            👍 Lubię to (0)
+            👍 Like (0)
         </button>
 
-        <h3>Opis filmu</h3>
+        <h3>Description</h3>
         <div class="watch-description" id="watchDescription"></div>
 
-        <h3>Komentarze</h3>
+        <h3>Comments</h3>
         <div class="comment-form">
-            <input id="commentInput" placeholder="Napisz komentarz...">
-            <button class="blue-button" onclick="sendComment()">Wyślij</button>
+            <input id="commentInput" placeholder="Write a comment...">
+            <button class="blue-button" onclick="sendComment()">Send</button>
         </div>
         <div id="commentsList"></div>
     </div>
 </section>
 
 <section class="page" id="profile">
-    <h2>Profil użytkownika</h2>
+    <h2>User profile</h2>
 
     <div class="profile-header">
         <img id="profileAvatar" class="avatar" alt="Avatar">
         <div>
-            <h2 id="profileUsername">Użytkownik</h2>
+            <h2 id="profileUsername">User</h2>
             <p id="profileBio"></p>
             <p id="profileDate"></p>
         </div>
     </div>
 
     <div id="editProfile" class="profile-box" style="display:none">
-        <h3>Edytuj swój profil</h3>
-        <input id="editUsername" placeholder="Nazwa użytkownika">
-        <textarea id="editBio" placeholder="Opis profilu"></textarea>
-        <label>Zdjęcie profilowe:</label>
+        <h3>Edit your profile</h3>
+        <input id="editUsername" placeholder="Username">
+        <textarea id="editBio" placeholder="Profile description"></textarea>
+        <label>Profile picture:</label>
         <input id="avatarFile" type="file" accept="image/png,image/jpeg,image/webp">
-        <button class="blue-button" onclick="saveProfile()">Zapisz profil</button>
+        <button class="blue-button" onclick="saveProfile()">Save profile</button>
         <p id="profileStatus"></p>
     </div>
 
-    <h3>Filmy użytkownika</h3>
+    <h3>User videos</h3>
     <div class="videos" id="profileVideos"></div>
 </section>
 
@@ -352,14 +352,14 @@ h2 {
 
 <div class="modal" id="loginModal">
     <div class="modal-content">
-        <h2>Logowanie / Rejestracja</h2>
-        <input id="authUsername" placeholder="Nazwa użytkownika (przy rejestracji)">
-        <input id="authEmail" type="email" placeholder="E-mail">
-        <input id="authPassword" type="password" placeholder="Hasło">
-        <button class="blue-button" onclick="login()">Zaloguj się</button>
-        <button class="blue-button" onclick="register()">Zarejestruj się</button>
+        <h2>Log in / Sign up</h2>
+        <input id="authUsername" placeholder="Username (for registration)">
+        <input id="authEmail" type="email" placeholder="Email">
+        <input id="authPassword" type="password" placeholder="Password">
+        <button class="blue-button" onclick="login()">Log in</button>
+        <button class="blue-button" onclick="register()">Sign up</button>
         <p id="authStatus"></p>
-        <button onclick="closeLogin()">Zamknij</button>
+        <button onclick="closeLogin()">Close</button>
     </div>
 </div>
 
@@ -392,15 +392,11 @@ function avatarUrl(profile) {
 }
 
 function username(userId) {
-    return profiles[userId]?.username || 'Użytkownik';
+    return profiles[userId]?.username || 'User';
 }
 
 function getVideoUrl(path) {
     return supabase.storage.from('videos').getPublicUrl(path).data.publicUrl;
-}
-
-function showMessage(container, message) {
-    container.textContent = message;
 }
 
 window.showPage = function(page) {
@@ -478,14 +474,14 @@ function renderVideos() {
 
     if (!sorted.length) {
         ['homeVideos','allVideos','newestVideos'].forEach(id => {
-            el(id).textContent = 'Nie ma jeszcze filmów.';
+            el(id).textContent = 'No videos yet.';
         });
     }
 
     if (!currentUser) {
-        el('myVideos').textContent = 'Zaloguj się, aby zobaczyć swoje filmy.';
+        el('myVideos').textContent = 'Log in to see your videos.';
     } else if (!mine.length) {
-        el('myVideos').textContent = 'Nie masz jeszcze żadnych filmów.';
+        el('myVideos').textContent = 'You have not uploaded any videos yet.';
     }
 }
 
@@ -508,7 +504,7 @@ async function ensureProfile(user) {
     const suggestedName =
         user.user_metadata?.username ||
         user.email?.split('@')[0] ||
-        'Użytkownik';
+        'User';
 
     if (!existing) {
         const { error } = await supabase.from('profiles').upsert({
@@ -516,7 +512,7 @@ async function ensureProfile(user) {
             username: suggestedName
         });
 
-        if (error) console.error('Profil:', error.message);
+        if (error) console.error('Profile:', error.message);
     }
 
     await loadProfiles();
@@ -546,17 +542,17 @@ window.openVideo = async function(id) {
     el('watchPlayer').src = getVideoUrl(video.storage_path);
     el('watchTitle').textContent = video.title;
     el('watchDate').textContent =
-        new Date(video.created_at).toLocaleString('pl-PL');
-    el('watchDescription').textContent = video.description || 'Brak opisu.';
+        new Date(video.created_at).toLocaleString('en-US');
+    el('watchDescription').textContent = video.description || 'No description.';
 
     const authorButton = document.createElement('button');
     authorButton.className = 'profile-link';
     authorButton.textContent = username(video.user_id);
     authorButton.onclick = () => openProfile(video.user_id);
 
-    el('watchAuthor').replaceChildren('Autor: ', authorButton);
+    el('watchAuthor').replaceChildren('By: ', authorButton);
 
-    history.pushState(null, '', '#film/' + video.id);
+    history.pushState(null, '', '#video/' + video.id);
     showPage('watch');
 
     await loadLikes();
@@ -573,7 +569,7 @@ async function loadLikes() {
 
     if (error) {
         console.error(error);
-        el('likeButton').textContent = '👍 Nie udało się wczytać lajków';
+        el('likeButton').textContent = '👍 Could not load likes';
         return;
     }
 
@@ -582,7 +578,7 @@ async function loadLikes() {
         likes.some(like => like.user_id === currentUser.id);
 
     el('likeButton').textContent =
-        (likedByMe ? '👍 Lubisz to' : '👍 Lubię to') +
+        (likedByMe ? '👍 Liked' : '👍 Like') +
         ' (' + likes.length + ')';
 
     el('likeButton').classList.toggle('liked', likedByMe);
@@ -603,7 +599,7 @@ window.toggleLike = async function() {
             .eq('user_id', currentUser.id);
 
         if (error) {
-            alert('Nie udało się usunąć lajka: ' + error.message);
+            alert('Could not remove like: ' + error.message);
             return;
         }
     } else {
@@ -615,7 +611,7 @@ window.toggleLike = async function() {
             });
 
         if (error) {
-            alert('Nie udało się dodać lajka: ' + error.message);
+            alert('Could not add like: ' + error.message);
             return;
         }
     }
@@ -636,13 +632,13 @@ async function loadComments() {
         .order('created_at', { ascending: false });
 
     if (error) {
-        list.textContent = 'Nie udało się wczytać komentarzy.';
+        list.textContent = 'Could not load comments.';
         console.error(error);
         return;
     }
 
     if (!data?.length) {
-        list.textContent = 'Brak komentarzy. Napisz pierwszy!';
+        list.textContent = 'No comments yet. Be the first!';
         return;
     }
 
@@ -657,7 +653,7 @@ async function loadComments() {
 
         const date = document.createElement('small');
         date.textContent = ' • ' +
-            new Date(comment.created_at).toLocaleString('pl-PL');
+            new Date(comment.created_at).toLocaleString('en-US');
 
         const content = document.createElement('p');
         content.textContent = comment.content;
@@ -666,7 +662,7 @@ async function loadComments() {
 
         if (currentUser?.id === comment.user_id) {
             const remove = document.createElement('button');
-            remove.textContent = 'Usuń komentarz';
+            remove.textContent = 'Delete comment';
             remove.onclick = async () => {
                 const { error } = await supabase
                     .from('video_comments')
@@ -701,7 +697,7 @@ window.sendComment = async function() {
     });
 
     if (error) {
-        alert('Błąd komentarza: ' + error.message);
+        alert('Comment error: ' + error.message);
         return;
     }
 
@@ -717,11 +713,11 @@ window.openProfile = async function(userId) {
 
     el('profileAvatar').src = avatarUrl(profile);
     el('profileUsername').textContent =
-        profile?.username || 'Użytkownik';
+        profile?.username || 'User';
     el('profileBio').textContent =
-        profile?.bio || 'Ten użytkownik nie dodał jeszcze opisu.';
+        profile?.bio || 'This user has not added a description yet.';
     el('profileDate').textContent = profile?.created_at
-        ? 'Dołączył: ' + new Date(profile.created_at).toLocaleDateString('pl-PL')
+        ? 'Joined: ' + new Date(profile.created_at).toLocaleDateString('en-US')
         : '';
 
     const isMine = currentUser?.id === userId;
@@ -736,12 +732,12 @@ window.openProfile = async function(userId) {
 
     const userVideos = videos.filter(v => v.user_id === userId);
     if (!userVideos.length) {
-        el('profileVideos').textContent = 'Ten użytkownik nie dodał jeszcze filmów.';
+        el('profileVideos').textContent = 'This user has not uploaded any videos yet.';
     } else {
         userVideos.forEach(v => el('profileVideos').appendChild(createCard(v)));
     }
 
-    history.pushState(null, '', '#profil/' + userId);
+    history.pushState(null, '', '#profile/' + userId);
     showPage('profile');
 };
 
@@ -762,12 +758,12 @@ window.saveProfile = async function() {
     const status = el('profileStatus');
 
     if (!usernameValue) {
-        status.textContent = 'Podaj nazwę użytkownika.';
+        status.textContent = 'Please enter a username.';
         return;
     }
 
     if (usernameValue.length > 25) {
-        status.textContent = 'Nazwa może mieć maksymalnie 25 znaków.';
+        status.textContent = 'Username can have a maximum of 25 characters.';
         return;
     }
 
@@ -775,12 +771,12 @@ window.saveProfile = async function() {
 
     if (file) {
         if (file.size > 3 * 1024 * 1024) {
-            status.textContent = 'Avatar może mieć maksymalnie 3 MB.';
+            status.textContent = 'Avatar must be smaller than 3 MB.';
             return;
         }
 
         if (!['image/png','image/jpeg','image/webp'].includes(file.type)) {
-            status.textContent = 'Wybierz PNG, JPG lub WEBP.';
+            status.textContent = 'Choose PNG, JPG or WEBP.';
             return;
         }
 
@@ -792,7 +788,7 @@ window.saveProfile = async function() {
             .upload(path, file);
 
         if (uploadError) {
-            status.textContent = 'Błąd avatara: ' + uploadError.message;
+            status.textContent = 'Avatar upload error: ' + uploadError.message;
             return;
         }
 
@@ -807,11 +803,11 @@ window.saveProfile = async function() {
     });
 
     if (error) {
-        status.textContent = 'Błąd zapisu profilu: ' + error.message;
+        status.textContent = 'Profile save error: ' + error.message;
         return;
     }
 
-    status.textContent = 'Profil zapisany!';
+    status.textContent = 'Profile saved!';
     el('avatarFile').value = '';
 
     await loadProfiles();
@@ -832,7 +828,7 @@ window.searchVideos = function() {
     );
 
     if (!results.length) {
-        container.textContent = 'Nie znaleziono filmów.';
+        container.textContent = 'No videos found.';
         return;
     }
 
@@ -855,16 +851,16 @@ window.uploadVideo = async function() {
     const status = el('uploadStatus');
 
     if (!title || !file) {
-        status.textContent = 'Podaj tytuł i wybierz film.';
+        status.textContent = 'Enter a title and select a video.';
         return;
     }
 
     if (file.size > 50 * 1024 * 1024) {
-        status.textContent = 'Maksymalny rozmiar filmu to 50 MB.';
+        status.textContent = 'Maximum video size is 50 MB.';
         return;
     }
 
-    status.textContent = 'Przesyłanie filmu...';
+    status.textContent = 'Uploading video...';
 
     const extension = file.name.split('.').pop().toLowerCase();
     const path = currentUser.id + '/' + crypto.randomUUID() + '.' + extension;
@@ -874,7 +870,7 @@ window.uploadVideo = async function() {
         .upload(path, file);
 
     if (uploadError) {
-        status.textContent = 'Błąd przesyłania: ' + uploadError.message;
+        status.textContent = 'Upload error: ' + uploadError.message;
         return;
     }
 
@@ -886,11 +882,11 @@ window.uploadVideo = async function() {
     });
 
     if (insertError) {
-        status.textContent = 'Błąd zapisu: ' + insertError.message;
+        status.textContent = 'Database error: ' + insertError.message;
         return;
     }
 
-    status.textContent = 'Film dodany!';
+    status.textContent = 'Video uploaded!';
     el('videoTitle').value = '';
     el('videoDescription').value = '';
     el('videoFile').value = '';
@@ -916,7 +912,7 @@ window.login = async function() {
     });
 
     el('authStatus').textContent =
-        error ? error.message : 'Zalogowano!';
+        error ? error.message : 'Logged in!';
 };
 
 window.register = async function() {
@@ -925,7 +921,7 @@ window.register = async function() {
     const name = el('authUsername').value.trim();
 
     if (!name) {
-        el('authStatus').textContent = 'Podaj nazwę użytkownika.';
+        el('authStatus').textContent = 'Please enter a username.';
         return;
     }
 
@@ -939,7 +935,7 @@ window.register = async function() {
 
     el('authStatus').textContent = error
         ? error.message
-        : 'Konto utworzone! Jeśli wymagane jest potwierdzenie e-maila, sprawdź pocztę.';
+        : 'Account created! If email confirmation is required, check your inbox.';
 };
 
 window.logout = async function() {
@@ -951,7 +947,7 @@ window.logout = async function() {
 async function updateUser(user) {
     currentUser = user;
 
-    el('loginButton').textContent = user ? 'Wyloguj się' : 'Zaloguj się';
+    el('loginButton').textContent = user ? 'Log out' : 'Log in';
     el('loginButton').onclick = user ? logout : openLogin;
 
     if (user) await ensureProfile(user);
@@ -963,8 +959,8 @@ supabase.auth.onAuthStateChange((_event, session) => {
 });
 
 function handleHash() {
-    const filmMatch = location.hash.match(/^#film\/(.+)$/);
-    const profileMatch = location.hash.match(/^#profil\/(.+)$/);
+    const filmMatch = location.hash.match(/^#video\/(.+)$/);
+    const profileMatch = location.hash.match(/^#profile\/(.+)$/);
 
     if (filmMatch) {
         const video = videos.find(v => String(v.id) === filmMatch[1]);
@@ -981,14 +977,14 @@ function openVideoWithoutHistory(video) {
     el('watchPlayer').src = getVideoUrl(video.storage_path);
     el('watchTitle').textContent = video.title;
     el('watchDate').textContent =
-        new Date(video.created_at).toLocaleString('pl-PL');
-    el('watchDescription').textContent = video.description || 'Brak opisu.';
+        new Date(video.created_at).toLocaleString('en-US');
+    el('watchDescription').textContent = video.description || 'No description.';
 
     const author = document.createElement('button');
     author.className = 'profile-link';
     author.textContent = username(video.user_id);
     author.onclick = () => openProfile(video.user_id);
-    el('watchAuthor').replaceChildren('Autor: ', author);
+    el('watchAuthor').replaceChildren('By: ', author);
 
     showPage('watch');
     loadLikes();
@@ -1001,8 +997,8 @@ async function openProfileWithoutHistory(userId) {
 
     const profile = profiles[userId];
     el('profileAvatar').src = avatarUrl(profile);
-    el('profileUsername').textContent = profile?.username || 'Użytkownik';
-    el('profileBio').textContent = profile?.bio || 'Brak opisu.';
+    el('profileUsername').textContent = profile?.username || 'User';
+    el('profileBio').textContent = profile?.bio || 'No description.';
     el('profileDate').textContent = '';
 
     const isMine = currentUser?.id === userId;
@@ -1017,7 +1013,7 @@ async function openProfileWithoutHistory(userId) {
     const userVideos = videos.filter(v => v.user_id === userId);
 
     if (!userVideos.length) {
-        el('profileVideos').textContent = 'Brak filmów.';
+        el('profileVideos').textContent = 'No videos.';
     } else {
         userVideos.forEach(v => el('profileVideos').appendChild(createCard(v)));
     }
