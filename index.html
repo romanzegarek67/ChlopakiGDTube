@@ -87,6 +87,7 @@ main{padding:13px}
 </style>
 </head>
 <body>
+
 <header>
 <div class="logo" onclick="showPage('home')">
 <img src="GDtube.png" alt="GDTube"><span>ChłopakiGDTube</span>
@@ -119,6 +120,7 @@ main{padding:13px}
 <button onclick="showPage('upload')">⬆ Upload video</button>
 </aside>
 <main>
+
 <section id="page-home" class="page active"><h2>Recommended videos</h2><div id="homeVideos" class="video-grid"></div></section>
 <section id="page-all" class="page"><h2>All videos</h2><div id="allVideos" class="video-grid"></div></section>
 <section id="page-newest" class="page"><h2>Latest videos</h2><div id="newestVideos" class="video-grid"></div></section>
@@ -170,6 +172,7 @@ main{padding:13px}
 </div>
 <h3>Videos</h3><div id="profileVideos" class="video-grid"></div>
 </section>
+
 </main>
 </div>
 
@@ -190,7 +193,7 @@ main{padding:13px}
 import {createClient} from 'https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/+esm';
 
 const SUPABASE_URL="https://fweelfzcjhfwcpqaibhl.supabase.co";
-const SUPABASE_KEY="WKLEJ_TUT_SWÓJ_AKTUALNY_KLUCZ_PUBLISHABLE";
+const SUPABASE_KEY="sb_publishable_QHVthJDCONjv8dd3BSvVrg_upWNMCwB";
 
 const supabase=createClient(SUPABASE_URL,SUPABASE_KEY);
 let currentUser=null,currentVideo=null,currentProfileId=null;
@@ -402,7 +405,6 @@ if(!confirm('Are you sure you want to permanently delete this video?'))return;
 const video=currentVideo,button=el('deleteVideoButton');
 button.disabled=true;button.textContent='Deleting...';
 
-// Delete database row first. This also verifies ownership through RLS.
 const {data,error}=await supabase.from('videos').delete()
 .eq('id',video.id).eq('user_id',currentUser.id).select('id');
 
@@ -411,10 +413,8 @@ alert(error?.message||'Could not delete video. Check your Supabase permissions.'
 button.disabled=false;button.textContent='🗑️ Delete video';return;
 }
 
-// Remove the stored file.
 const {error:storageError}=await supabase.storage.from('videos').remove([video.storage_path]);
 
-// Remove local references.
 videos=videos.filter(v=>v.id!==video.id);
 currentVideo=null;
 el('watchPlayer').pause();
