@@ -5,55 +5,78 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>ChlopakiGDTube</title>
+
 <style>
 * { box-sizing: border-box; }
+
 body {
     margin: 0;
     background: #f1f1f1;
     font-family: Arial, sans-serif;
     color: #333;
 }
+
 header {
-    height: 55px;
+    height: 60px;
     background: white;
-    border-bottom: 1px solid #ddd;
+    border-bottom: 1px solid #ccc;
     display: flex;
     align-items: center;
     padding: 0 25px;
     gap: 25px;
 }
-.logo {
-    color: #cc181e;
-    font-size: 23px;
-    font-weight: bold;
+
+.logo-image {
+    width: 180px;
+    height: 45px;
+    object-fit: contain;
 }
-.search { display: flex; flex: 1; max-width: 550px; }
+
+.search {
+    display: flex;
+    flex: 1;
+    max-width: 550px;
+}
+
 .search input {
     flex: 1;
     padding: 8px;
     border: 1px solid #bbb;
 }
-.search button { padding: 7px 18px; }
+
+button {
+    cursor: pointer;
+}
+
 .login {
     margin-left: auto;
     background: #167ac6;
     color: white;
     border: 0;
-    padding: 9px 15px;
+    padding: 10px 16px;
 }
-.layout { display: flex; }
+
+.layout {
+    display: flex;
+}
+
 nav {
     width: 200px;
     padding: 15px 10px;
 }
+
 nav a {
     display: block;
-    padding: 11px;
+    padding: 12px;
     color: #333;
     text-decoration: none;
     font-size: 14px;
 }
-nav a:hover { background: #ddd; }
+
+nav a:hover {
+    background: #ddd;
+}
+
 main {
     flex: 1;
     background: white;
@@ -61,53 +84,143 @@ main {
     padding: 20px;
     min-height: 500px;
 }
+
 h2 {
-    font-size: 18px;
+    font-size: 19px;
     font-weight: normal;
     border-bottom: 1px solid #ddd;
     padding-bottom: 12px;
 }
+
 .videos {
     display: grid;
     grid-template-columns: repeat(auto-fill, minmax(190px, 1fr));
     gap: 20px;
 }
-.video { cursor: pointer; }
+
 .thumbnail {
     width: 100%;
     aspect-ratio: 16 / 9;
     background: #ddd;
     display: grid;
     place-items: center;
-    color: #777;
     font-size: 30px;
 }
+
 .video h3 {
     font-size: 14px;
     color: #167ac6;
-    margin: 7px 0;
 }
-.video p { font-size: 12px; color: #888; margin: 4px 0; }
+
+.video p {
+    font-size: 12px;
+    color: #888;
+}
+
+/* OKNO LOGOWANIA */
+
+.modal {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: #0009;
+    justify-content: center;
+    align-items: center;
+    z-index: 10;
+}
+
+.modal-box {
+    width: 350px;
+    max-width: 90%;
+    background: white;
+    padding: 25px;
+    border: 1px solid #bbb;
+}
+
+.modal-box h2 {
+    margin-top: 0;
+}
+
+.modal-box input {
+    display: block;
+    width: 100%;
+    padding: 11px;
+    margin: 12px 0;
+    border: 1px solid #bbb;
+}
+
+.action {
+    width: 100%;
+    padding: 11px;
+    background: #167ac6;
+    color: white;
+    border: none;
+    margin-top: 8px;
+}
+
+.switch {
+    border: none;
+    background: none;
+    color: #167ac6;
+    margin-top: 15px;
+}
+
+.close {
+    float: right;
+    border: none;
+    background: none;
+    font-size: 20px;
+}
+
+#message {
+    font-size: 13px;
+    overflow-wrap: anywhere;
+}
+
 @media(max-width:650px) {
-    nav { width: 120px; }
-    header { padding: 0 8px; gap: 8px; }
-    .logo { font-size: 15px; }
-    main { margin: 8px; padding: 10px; }
-    .videos { grid-template-columns: repeat(2, 1fr); }
+    header {
+        padding: 0 8px;
+        gap: 8px;
+    }
+
+    .logo-image {
+        width: 110px;
+    }
+
+    nav {
+        width: 115px;
+    }
+
+    main {
+        margin: 8px;
+        padding: 10px;
+    }
+
+    .videos {
+        grid-template-columns: repeat(2, 1fr);
+    }
 }
 </style>
 </head>
+
 <body>
+
 <header>
-    <div class="logo">▶ ChlopakiGDTube</div>
+    <img src="GDtube.webp" class="logo-image"
+         alt="ChlopakiGDTube">
+
     <div class="search">
-        <input placeholder="Szukaj">
+        <input placeholder="Szukaj filmów...">
         <button>Szukaj</button>
     </div>
-    <button class="login">Zaloguj się</button>
+
+    <button class="login" id="accountButton">
+        Zaloguj się
+    </button>
 </header>
 
 <div class="layout">
+
 <nav>
     <a href="#">🏠 Strona główna</a>
     <a href="#">🔥 Popularne</a>
@@ -118,27 +231,229 @@ h2 {
 
 <main>
     <h2>Polecane filmy</h2>
+
     <div class="videos">
         <div class="video">
             <div class="thumbnail">▶</div>
             <h3>Pierwszy film!</h3>
             <p>ChlopakiGD</p>
-            <p>0 wyświetleń</p>
         </div>
+
         <div class="video">
             <div class="thumbnail">▶</div>
             <h3>Nasze najlepsze momenty</h3>
             <p>Znajomi</p>
-            <p>0 wyświetleń</p>
         </div>
+
         <div class="video">
             <div class="thumbnail">▶</div>
             <h3>Geometry Dash Gameplay</h3>
             <p>GD Player</p>
-            <p>0 wyświetleń</p>
         </div>
     </div>
 </main>
+
 </div>
+
+<!-- OKNO KONTA -->
+
+<div class="modal" id="modal">
+    <div class="modal-box">
+
+        <button class="close" id="closeModal">✕</button>
+
+        <h2 id="modalTitle">Logowanie</h2>
+
+        <form id="authForm">
+
+            <input id="username"
+                   placeholder="Nazwa użytkownika"
+                   autocomplete="username"
+                   style="display:none">
+
+            <input id="email"
+                   type="email"
+                   placeholder="Adres e-mail"
+                   autocomplete="email"
+                   required>
+
+            <input id="password"
+                   type="password"
+                   placeholder="Hasło"
+                   autocomplete="current-password"
+                   required minlength="6">
+
+            <button class="action" id="submitButton">
+                Zaloguj się
+            </button>
+        </form>
+
+        <button class="switch" id="switchMode">
+            Nie masz konta? Zarejestruj się
+        </button>
+
+        <p id="message"></p>
+
+    </div>
+</div>
+
+<script type="module">
+
+import { createClient }
+from "https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/+esm";
+
+// WSTAW SWOJE DANE SUPABASE
+
+const SUPABASE_URL = "TUTAJ_WKLEJ_PROJECT_URL";
+const SUPABASE_KEY = "TUTAJ_WKLEJ_PUBLISHABLE_KEY";
+
+const supabase = createClient(
+    SUPABASE_URL,
+    SUPABASE_KEY
+);
+
+let registerMode = false;
+
+const modal = document.getElementById("modal");
+const accountButton = document.getElementById("accountButton");
+const authForm = document.getElementById("authForm");
+const message = document.getElementById("message");
+
+function showMessage(text, color = "#333") {
+    message.textContent = text;
+    message.style.color = color;
+}
+
+function setMode(register) {
+    registerMode = register;
+
+    document.getElementById("modalTitle").textContent =
+        register ? "Rejestracja" : "Logowanie";
+
+    document.getElementById("submitButton").textContent =
+        register ? "Utwórz konto" : "Zaloguj się";
+
+    document.getElementById("username").style.display =
+        register ? "block" : "none";
+
+    document.getElementById("username").required = register;
+
+    document.getElementById("password").autocomplete =
+        register ? "new-password" : "current-password";
+
+    document.getElementById("switchMode").textContent =
+        register
+        ? "Masz już konto? Zaloguj się"
+        : "Nie masz konta? Zarejestruj się";
+
+    showMessage("");
+}
+
+accountButton.addEventListener("click", async () => {
+    const { data } = await supabase.auth.getSession();
+
+    if (data.session) {
+        const { error } = await supabase.auth.signOut();
+
+        if (error) {
+            alert(error.message);
+        }
+    } else {
+        setMode(false);
+        modal.style.display = "flex";
+    }
+});
+
+document.getElementById("closeModal")
+.addEventListener("click", () => {
+    modal.style.display = "none";
+});
+
+document.getElementById("switchMode")
+.addEventListener("click", () => {
+    setMode(!registerMode);
+});
+
+authForm.addEventListener("submit", async (event) => {
+    event.preventDefault();
+
+    const email = document.getElementById("email").value.trim();
+    const password = document.getElementById("password").value;
+    const username = document.getElementById("username").value.trim();
+
+    const submitButton = document.getElementById("submitButton");
+
+    submitButton.disabled = true;
+    showMessage("Proszę czekać...");
+
+    try {
+        if (registerMode) {
+
+            if (username.length < 3) {
+                throw new Error("Nazwa musi mieć minimum 3 znaki.");
+            }
+
+            const { data, error } = await supabase.auth.signUp({
+                email,
+                password,
+                options: {
+                    data: {
+                        username: username
+                    }
+                }
+            });
+
+            if (error) throw error;
+
+            if (data.session) {
+                showMessage("Konto utworzone!", "green");
+            } else {
+                showMessage(
+                    "Sprawdź swoją skrzynkę e-mail i potwierdź konto.",
+                    "green"
+                );
+            }
+
+        } else {
+
+            const { error } = await supabase.auth.signInWithPassword({
+                email,
+                password
+            });
+
+            if (error) throw error;
+
+            showMessage("Zalogowano pomyślnie!", "green");
+        }
+
+    } catch (error) {
+        showMessage(error.message, "red");
+    } finally {
+        submitButton.disabled = false;
+    }
+});
+
+function updateAccount(user) {
+    if (user) {
+        const username =
+            user.user_metadata?.username || user.email;
+
+        accountButton.textContent = username + " | Wyloguj";
+    } else {
+        accountButton.textContent = "Zaloguj się";
+    }
+}
+
+supabase.auth.onAuthStateChange((_event, session) => {
+    updateAccount(session?.user ?? null);
+});
+
+const { data: initialSession } =
+    await supabase.auth.getSession();
+
+updateAccount(initialSession.session?.user ?? null);
+
+</script>
+
 </body>
 </html>
