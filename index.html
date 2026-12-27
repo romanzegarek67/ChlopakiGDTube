@@ -3,198 +3,142 @@
 <html lang="pl">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <title>ChlopakiGDTube</title>
-
 <style>
-* {
-    box-sizing: border-box;
-}
-
+* { box-sizing: border-box; }
 body {
     margin: 0;
-    font-family: Arial, sans-serif;
     background: #f1f1f1;
+    font-family: Arial, sans-serif;
     color: #333;
 }
-
 header {
     height: 55px;
     background: white;
     border-bottom: 1px solid #ddd;
     display: flex;
     align-items: center;
-    padding: 0 35px;
-    gap: 30px;
+    padding: 0 25px;
+    gap: 25px;
 }
-
 .logo {
+    color: #cc181e;
     font-size: 23px;
     font-weight: bold;
-    color: #cc181e;
 }
-
-.search {
-    width: 450px;
-    height: 30px;
-    padding: 5px;
+.search { display: flex; flex: 1; max-width: 550px; }
+.search input {
+    flex: 1;
+    padding: 8px;
     border: 1px solid #bbb;
 }
-
-button {
-    cursor: pointer;
-}
-
-.search-btn {
-    height: 30px;
-    padding: 0 18px;
-}
-
+.search button { padding: 7px 18px; }
 .login {
     margin-left: auto;
     background: #167ac6;
     color: white;
-    border: 1px solid #1265a4;
-    padding: 7px 15px;
+    border: 0;
+    padding: 9px 15px;
 }
-
-.container {
-    display: flex;
-}
-
-.sidebar {
+.layout { display: flex; }
+nav {
     width: 200px;
-    padding: 20px 10px;
+    padding: 15px 10px;
 }
-
-.sidebar a {
+nav a {
     display: block;
-    padding: 10px;
+    padding: 11px;
     color: #333;
     text-decoration: none;
     font-size: 14px;
 }
-
-.sidebar a:hover {
-    background: #ddd;
-}
-
+nav a:hover { background: #ddd; }
 main {
     flex: 1;
-    padding: 25px;
+    background: white;
+    margin: 20px;
+    padding: 20px;
+    min-height: 500px;
 }
-
 h2 {
-    font-size: 19px;
+    font-size: 18px;
     font-weight: normal;
-    border-bottom: 1px solid #ccc;
+    border-bottom: 1px solid #ddd;
     padding-bottom: 12px;
 }
-
 .videos {
     display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+    grid-template-columns: repeat(auto-fill, minmax(190px, 1fr));
     gap: 20px;
 }
-
-.video {
-    cursor: pointer;
-}
-
+.video { cursor: pointer; }
 .thumbnail {
-    height: 115px;
-    background: #ccc;
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    font-size: 35px;
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    background: #ddd;
+    display: grid;
+    place-items: center;
     color: #777;
+    font-size: 30px;
 }
-
 .video h3 {
     font-size: 14px;
     color: #167ac6;
-    margin: 8px 0 5px;
+    margin: 7px 0;
 }
-
-.video p {
-    font-size: 12px;
-    color: #888;
-    margin: 3px 0;
-}
-
-@media(max-width: 650px) {
-    header {
-        padding: 0 10px;
-        gap: 10px;
-    }
-
-    .search {
-        width: 100px;
-    }
-
-    .sidebar {
-        width: 115px;
-    }
-
-    main {
-        padding: 12px;
-    }
-
-    .videos {
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-    }
+.video p { font-size: 12px; color: #888; margin: 4px 0; }
+@media(max-width:650px) {
+    nav { width: 120px; }
+    header { padding: 0 8px; gap: 8px; }
+    .logo { font-size: 15px; }
+    main { margin: 8px; padding: 10px; }
+    .videos { grid-template-columns: repeat(2, 1fr); }
 }
 </style>
 </head>
-
 <body>
-
 <header>
     <div class="logo">▶ ChlopakiGDTube</div>
-    <input class="search" placeholder="Szukaj">
-    <button class="search-btn">Szukaj</button>
+    <div class="search">
+        <input placeholder="Szukaj">
+        <button>Szukaj</button>
+    </div>
     <button class="login">Zaloguj się</button>
 </header>
 
-<div class="container">
+<div class="layout">
+<nav>
+    <a href="#">🏠 Strona główna</a>
+    <a href="#">🔥 Popularne</a>
+    <a href="#">📺 Subskrypcje</a>
+    <a href="#">⬆ Dodaj film</a>
+    <a href="#">👤 Mój kanał</a>
+</nav>
 
-    <nav class="sidebar">
-        <a href="#">🏠 Strona główna</a>
-        <a href="#">🔥 Popularne</a>
-        <a href="#">📺 Subskrypcje</a>
-        <a href="#">⬆ Dodaj film</a>
-        <a href="#">👤 Mój kanał</a>
-    </nav>
-
-    <main>
-        <h2>Polecane filmy</h2>
-
-        <div class="videos">
-            <div class="video">
-                <div class="thumbnail">▶</div>
-                <h3>Pierwszy film na ChlopakiGDTube</h3>
-                <p>ChlopakiGD</p>
-                <p>0 wyświetleń</p>
-            </div>
-
-            <div class="video">
-                <div class="thumbnail">▶</div>
-                <h3>Nasze najlepsze momenty</h3>
-                <p>Znajomi</p>
-                <p>0 wyświetleń</p>
-            </div>
-
-            <div class="video">
-                <div class="thumbnail">▶</div>
-                <h3>Geometry Dash gameplay</h3>
-                <p>GD Player</p>
-                <p>0 wyświetleń</p>
-            </div>
+<main>
+    <h2>Polecane filmy</h2>
+    <div class="videos">
+        <div class="video">
+            <div class="thumbnail">▶</div>
+            <h3>Pierwszy film!</h3>
+            <p>ChlopakiGD</p>
+            <p>0 wyświetleń</p>
         </div>
-    </main>
-
+        <div class="video">
+            <div class="thumbnail">▶</div>
+            <h3>Nasze najlepsze momenty</h3>
+            <p>Znajomi</p>
+            <p>0 wyświetleń</p>
+        </div>
+        <div class="video">
+            <div class="thumbnail">▶</div>
+            <h3>Geometry Dash Gameplay</h3>
+            <p>GD Player</p>
+            <p>0 wyświetleń</p>
+        </div>
+    </div>
+</main>
 </div>
-
 </body>
 </html>
