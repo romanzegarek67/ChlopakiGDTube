@@ -9,11 +9,8 @@
 *{box-sizing:border-box}
 body{margin:0;background:#f1f1f1;color:#222;font-family:Arial,sans-serif;transition:background .2s,color .2s}
 header{height:82px;background:white;display:flex;align-items:center;padding:0 22px;gap:20px;border-bottom:1px solid #ddd;position:sticky;top:0;z-index:10}
-
-/* BIGGER LOGO */
 .logo{display:flex;align-items:center;cursor:pointer;min-width:240px}
 .logo img{width:230px;height:68px;object-fit:contain}
-
 .search{display:flex;flex:1;max-width:650px}
 .search input{width:100%;padding:9px;border:1px solid #bbb;font-size:15px}
 button{cursor:pointer;border:1px solid #bbb;background:#f8f8f8;color:#222;padding:8px 13px}
@@ -84,8 +81,6 @@ h2{font-size:21px;font-weight:normal;margin-top:0}
 .ban-button:hover{background:#b52222}
 .unban-button{background:#238b52;color:white;border:0}
 .unban-button:hover{background:#176d3d}
-
-/* NOTIFICATIONS */
 .notification-button{position:relative}
 #notificationCount{display:inline-block;background:#d93636;color:white;border-radius:20px;font-size:11px;padding:2px 6px;margin-left:3px}
 .notification-item{padding:12px;border-bottom:1px solid #ddd;cursor:pointer;overflow-wrap:anywhere}
@@ -96,6 +91,17 @@ h2{font-size:21px;font-weight:normal;margin-top:0}
 .notification-actions button{flex:1}
 .settings-option{background:white;padding:18px;border:1px solid #ddd;max-width:600px;margin-bottom:15px}
 .settings-option select{padding:9px;margin-left:10px}
+
+/* TERMS AND COOKIES */
+#welcomeModal{z-index:1000}
+.welcome-content{max-width:680px}
+.terms-box{background:#f1f1f1;color:#222;padding:16px;max-height:42vh;overflow-y:auto;border:1px solid #ddd;margin:15px 0}
+.terms-box h3{margin-top:18px}
+.terms-box p,.terms-box li{line-height:1.5}
+.terms-check{display:flex;align-items:flex-start;gap:10px;margin:13px 0;line-height:1.4}
+.terms-check input{width:auto;margin:3px 0 0;flex-shrink:0}
+#welcomeError{color:#d93636;min-height:18px;font-size:13px}
+.welcome-accept{width:100%;padding:12px;font-size:15px}
 
 /* DARK MODE */
 body.dark-mode{background:#181818;color:#eee}
@@ -123,6 +129,7 @@ body.dark-mode{background:#181818;color:#eee}
 .dark-mode .empty{color:#aaa}
 .dark-mode .video-info-text h3,.dark-mode .comment strong,
 .dark-mode .author-line button{color:#65baff}
+.dark-mode .terms-box{background:#181818;color:#eee;border-color:#555}
 
 @media(max-width:700px){
 header{padding:0 10px;gap:8px;height:70px}
@@ -134,6 +141,7 @@ main{padding:13px}
 .video-grid{grid-template-columns:repeat(auto-fill,minmax(145px,1fr));gap:15px 10px}
 #notificationPanel{right:-50px;width:260px}
 .layout{min-height:calc(100vh - 70px)}
+.welcome-content{padding:18px}
 }
 </style>
 </head>
@@ -242,6 +250,11 @@ main{padding:13px}
 <p>You can find notifications about likes and comments by clicking the bell icon in the top bar.</p>
 <button onclick="loadNotifications()">🔄 Refresh notifications</button>
 </div>
+<div class="settings-option">
+<h3>Terms and cookies</h3>
+<p>You can review the website rules and cookie information here.</p>
+<button onclick="showTermsAgain()">View Terms of Service</button>
+</div>
 </section>
 
 <section id="page-watch" class="page">
@@ -319,6 +332,69 @@ main{padding:13px}
 </div>
 </div>
 
+<!-- FIRST VISIT TERMS AND COOKIES -->
+<div id="welcomeModal" class="modal">
+<div class="modal-content welcome-content">
+<h2>Welcome to ChłopakiGDTube!</h2>
+<p>Please read and accept our Terms of Service and Cookie Policy before using the website.</p>
+
+<div class="terms-box">
+<h3>1. General rules</h3>
+<p>By using ChłopakiGDTube, you agree to follow these rules and respect other users. These rules apply to all users, videos, comments, profiles and other content published on the website.</p>
+
+<h3>2. Prohibited content</h3>
+<p>You must not upload, publish, share, link to or promote:</p>
+<ul>
+<li>Child sexual abuse material (CSAM) or any sexual content involving minors.</li>
+<li>Pornography or sexually explicit content.</li>
+<li>Gore, graphic violence, extreme injury footage or shock content.</li>
+<li>Content encouraging violence, terrorism or serious illegal activity.</li>
+<li>Threats, harassment, bullying or targeted abuse.</li>
+<li>Hate speech or content promoting discrimination.</li>
+<li>Malware, scams, phishing or harmful links.</li>
+<li>Content that violates another person's privacy or copyright.</li>
+</ul>
+
+<h3>3. Copyright and ownership</h3>
+<p>Only upload videos and other materials that you own or have permission to share. Do not impersonate other creators or upload stolen content.</p>
+
+<h3>4. User responsibility</h3>
+<p>You are responsible for the content you upload and for activity carried out through your account. Do not share your password with other people.</p>
+
+<h3>5. Moderation and penalties</h3>
+<p>Content that violates these rules may be removed. Depending on the seriousness of the violation, accounts may receive a warning, a temporary suspension or a permanent ban. Serious illegal content may be reported to the appropriate authorities.</p>
+
+<h3>6. Reporting content</h3>
+<p>If you find prohibited content, contact the website administrator. Do not download, save, copy or redistribute illegal content.</p>
+
+<h3>7. Cookies and local storage</h3>
+<p>This website uses essential browser storage to remember settings such as your selected theme and to support login sessions. Supabase authentication may also use browser storage to maintain your session. We do not use this consent screen to authorize advertising or analytics cookies.</p>
+
+<h3>8. Privacy</h3>
+<p>Do not publish private information about yourself or other people without permission. Information submitted to the website may be processed by the services needed to operate the website, including Supabase.</p>
+
+<h3>9. Changes to these rules</h3>
+<p>These rules may be updated when necessary. The current version will be shown to users when they next visit the website after a new version is introduced.</p>
+
+<h3>10. Contact</h3>
+<p>For questions or reports about content, contact the website administrator through the available website channels.</p>
+</div>
+
+<label class="terms-check">
+<input type="checkbox" id="termsCheckbox">
+<span>I have read and agree to the Terms of Service.</span>
+</label>
+
+<label class="terms-check">
+<input type="checkbox" id="cookiesCheckbox">
+<span>I understand and accept the use of essential cookies and browser storage described above.</span>
+</label>
+
+<button class="primary welcome-accept" onclick="acceptWelcomeTerms()">Accept and continue</button>
+<p id="welcomeError"></p>
+</div>
+</div>
+
 <script type="module">
 import {createClient} from 'https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/+esm';
 
@@ -339,6 +415,52 @@ let comments=[];
 let notifications=[];
 
 const el=id=>document.getElementById(id);
+
+/* TERMS AND COOKIES */
+const TERMS_VERSION='gdtube-terms-v1';
+
+function checkWelcomeTerms(){
+const accepted=localStorage.getItem(TERMS_VERSION);
+if(accepted!=='accepted'){
+el('welcomeModal').classList.add('show');
+}
+}
+
+window.acceptWelcomeTerms=function(){
+const terms=el('termsCheckbox').checked;
+const cookies=el('cookiesCheckbox').checked;
+const error=el('welcomeError');
+
+if(!terms||!cookies){
+error.textContent='Please accept both the Terms of Service and Cookie Policy.';
+return;
+}
+
+localStorage.setItem(TERMS_VERSION,'accepted');
+el('welcomeModal').classList.remove('show');
+};
+
+window.showTermsAgain=function(){
+el('termsCheckbox').checked=false;
+el('cookiesCheckbox').checked=false;
+el('welcomeError').textContent='';
+el('welcomeModal').classList.add('show');
+};
+
+/* THEME */
+function applyTheme(){
+const theme=localStorage.getItem('gdtube-theme')||'light';
+document.body.classList.toggle('dark-mode',theme==='dark');
+if(el('themeSelect'))el('themeSelect').value=theme;
+}
+window.changeTheme=function(theme){
+localStorage.setItem('gdtube-theme',theme);
+applyTheme();
+};
+applyTheme();
+
+/* START TERMS SCREEN */
+checkWelcomeTerms();
 
 function isOwnerAccount(){
 return currentUser?.email?.toLowerCase()===OWNER_EMAIL;
@@ -371,18 +493,6 @@ wrap.appendChild(crown);
 function setNameWithCrown(element,id){
 element.textContent=username(id)+(isOwnerId(id)?' 👑':'');
 }
-
-/* THEME */
-function applyTheme(){
-const theme=localStorage.getItem('gdtube-theme')||'light';
-document.body.classList.toggle('dark-mode',theme==='dark');
-if(el('themeSelect'))el('themeSelect').value=theme;
-}
-window.changeTheme=function(theme){
-localStorage.setItem('gdtube-theme',theme);
-applyTheme();
-};
-applyTheme();
 
 /* STOP VIDEO */
 function stopWatchPlayer(){
