@@ -9,9 +9,8 @@
 *{box-sizing:border-box}
 body{margin:0;background:#f1f1f1;color:#222;font-family:Arial,sans-serif}
 header{height:58px;background:white;display:flex;align-items:center;padding:0 22px;gap:20px;border-bottom:1px solid #ddd;position:sticky;top:0;z-index:10}
-.logo{display:flex;align-items:center;gap:8px;cursor:pointer;min-width:190px}
+.logo{display:flex;align-items:center;cursor:pointer;min-width:55px}
 .logo img{width:42px;height:32px;object-fit:contain}
-.logo span{font-size:19px;font-weight:bold;color:#333}
 .search{display:flex;flex:1;max-width:650px}
 .search input{width:100%;padding:9px;border:1px solid #bbb;font-size:15px}
 button{cursor:pointer;border:1px solid #bbb;background:#f8f8f8;padding:8px 13px}
@@ -77,11 +76,15 @@ h2{font-size:21px;font-weight:normal;margin-top:0}
 .delete-button{background:#d93636;color:white;border:0;margin-left:10px}
 .delete-button:hover{background:#b52222}
 .delete-button:disabled{opacity:.6;cursor:wait}
+#profileOwnerControls{margin:-10px 0 25px}
+.ban-button{background:#d93636;color:white;border:0}
+.ban-button:hover{background:#b52222}
+.unban-button{background:#238b52;color:white;border:0}
+.unban-button:hover{background:#176d3d}
 
 @media(max-width:700px){
 header{padding:0 10px;gap:8px}
 .logo{min-width:auto}
-.logo span{font-size:14px}
 .logo img{width:32px}
 .sidebar{width:125px}
 .sidebar button{padding:11px 8px;font-size:12px}
@@ -96,7 +99,6 @@ main{padding:13px}
 <header>
 <div class="logo" onclick="showPage('home')">
 <img src="GDtube.png" alt="GDTube">
-<span>ChłopakiGDTube</span>
 </div>
 
 <div class="search">
@@ -217,6 +219,10 @@ main{padding:13px}
 </div>
 </div>
 
+<div id="profileOwnerControls" style="display:none">
+<button id="profileBanButton" class="ban-button" onclick="toggleUserBan()">🔨 Zbanuj użytkownika</button>
+</div>
+
 <div id="profileEdit" class="form-box" style="display:none;margin-bottom:25px">
 <h3>Edytuj profil</h3>
 <label>Nazwa użytkownika</label>
@@ -271,6 +277,7 @@ let currentProfileId=null;
 let videos=[];
 let profiles={};
 let ownerIds=new Set();
+let bannedIds=new Set();
 let currentLikes=[];
 let comments=[];
 
@@ -429,6 +436,19 @@ async function updateAuth(){
 const {data}=await supabase.auth.getUser();
 currentUser=data.user;
 
+/* Sprawdzenie bana przed załadowaniem danych profilu */
+if(currentUser){
+const {data:banned,error:banCheckError}=await supabase.rpc('is_current_user_banned');
+
+if(banCheckError){
+console.error('Nie udało się sprawdzić statusu bana:',banCheckError);
+}else if(banned===true){
+alert('Twoje konto zostało zbanowane na ChłopakiGDTube.');
+await supabase.auth.signOut();
+currentUser=null;
+}
+}
+
 el('signInButton').style.display=currentUser?'none':'block';
 el('accountArea').style.display=currentUser?'block':'none';
 
@@ -445,6 +465,7 @@ el('menuEmail').textContent=currentUser.email||'';
 }else{
 el('accountMenu').style.display='none';
 ownerIds.clear();
+bannedIds.clear();
 }
 
 renderVideos();
@@ -497,7 +518,7 @@ ownerIds=new Set();
 (data||[]).forEach(p=>profiles[p.id]=p);
 
 /* Sprawdzenie, które konto należy do właściciela */
-const checks=await Promise.all(
+await Promise.all(
 (data||[]).map(async p=>{
 const {data:result,error:rpcError}=await supabase.rpc(
 'is_site_owner',
@@ -512,6 +533,19 @@ ownerIds.add(p.id);
 
 if(currentUser&&isOwnerAccount()){
 ownerIds.add(currentUser.id);
+
+/* Owner pobiera listę zbanowanych kont */
+const {data:bans,error:banError}=await supabase
+.from('banned_users')
+.select('user_id');
+
+bannedIds=new Set();
+
+if(!banError){
+(bans||[]).forEach(b=>bannedIds.add(b.user_id));
+}else{
+console.error('Nie udało się pobrać listy banów:',banError);
+}
 }
 
 if(currentUser){
@@ -565,6 +599,19 @@ const owner=currentUser&&currentUser.id===id;
 
 el('profileEdit').style.display=owner?'block':'none';
 
+/* Przyciski banowania widzi wyłącznie owner */
+const controls=el('profileOwnerControls');
+const banButton=el('profileBanButton');
+const canManage=isOwnerAccount()&&!isOwnerId(id);
+
+controls.style.display=canManage?'block':'none';
+
+if(canManage){
+const isBanned=bannedIds.has(id);
+banButton.textContent=isBanned?'🔓 Odbanuj użytkownika':'🔨 Zbanuj użytkownika';
+banButton.className=isBanned?'unban-button':'ban-button';
+}
+
 if(owner){
 el('editUsername').value=p.username||'';
 el('editBio').value=p.bio||'';
@@ -572,6 +619,61 @@ el('editBio').value=p.bio||'';
 
 renderCardsInto('profileVideos',videos.filter(v=>v.user_id===id));
 }
+
+/* BANOWANIE I ODBANOWYWANIE */
+
+window.toggleUserBan=async function(){
+if(!isOwnerAccount()||!currentProfileId){
+alert('Nie masz uprawnień do tej czynności.');
+return;
+}
+
+const id=currentProfileId;
+
+if(isOwnerId(id)){
+alert('Nie możesz zbanować właściciela strony.');
+return;
+}
+
+const isBanned=bannedIds.has(id);
+
+if(isBanned){
+if(!confirm('Czy na pewno chcesz odbanować tego użytkownika?'))return;
+
+const {error}=await supabase
+.from('banned_users')
+.delete()
+.eq('user_id',id);
+
+if(error){
+alert('Nie udało się odbanować użytkownika: '+error.message);
+return;
+}
+
+bannedIds.delete(id);
+alert('Użytkownik został odbanowany!');
+}else{
+if(!confirm('Czy na pewno chcesz zbanować tego użytkownika?'))return;
+
+const {error}=await supabase
+.from('banned_users')
+.insert({
+user_id:id,
+banned_by:currentUser.id,
+reason:'Zbanowany przez właściciela strony'
+});
+
+if(error){
+alert('Nie udało się zbanować użytkownika: '+error.message);
+return;
+}
+
+bannedIds.add(id);
+alert('Użytkownik został zbanowany!');
+}
+
+await renderProfile(id);
+};
 
 window.saveProfile=async function(){
 if(!currentUser)return;
@@ -883,7 +985,6 @@ const button=el('deleteVideoButton');
 button.disabled=true;
 button.textContent='Usuwanie...';
 
-/* Najpierw usuwamy komentarze */
 const {error:commentsError}=await supabase
 .from('video_comments')
 .delete()
@@ -896,7 +997,6 @@ button.textContent='🗑️ Usuń film';
 return;
 }
 
-/* Następnie polubienia */
 const {error:likesError}=await supabase
 .from('video_likes')
 .delete()
@@ -909,7 +1009,6 @@ button.textContent='🗑️ Usuń film';
 return;
 }
 
-/* Usuwanie wpisu filmu */
 const {data,error}=await supabase
 .from('videos')
 .delete()
@@ -923,7 +1022,6 @@ button.textContent='🗑️ Usuń film';
 return;
 }
 
-/* Usuwanie pliku z Storage */
 const {error:storageError}=await supabase
 .storage
 .from('videos')
