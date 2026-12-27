@@ -20,15 +20,18 @@ button:hover{background:#e8e8e8}
 .search button{min-width:65px}
 .header-buttons{margin-left:auto;position:relative}
 #accountArea{position:relative}
-#headerAvatar{width:39px;height:39px;border-radius:50%;object-fit:cover;display:block}
-.avatar-button{border:0;background:transparent;padding:2px;border-radius:50%}
-.avatar-button:hover{background:#eee}
 #accountMenu{display:none;position:absolute;right:0;top:48px;width:210px;background:white;border:1px solid #ddd;box-shadow:0 3px 10px #0002;z-index:20}
 .menu-user{padding:13px;border-bottom:1px solid #ddd;overflow-wrap:anywhere}
 .menu-user strong{display:block}
 .menu-user small{color:#777}
 #accountMenu button{display:block;width:100%;text-align:left;border:0;background:white;padding:12px}
 #accountMenu button:hover{background:#eee}
+.avatar-button{border:0;background:transparent;padding:2px;border-radius:50%}
+.avatar-button:hover{background:#eee}
+.avatar-wrap{position:relative;display:inline-flex;flex-shrink:0}
+.avatar-wrap img{display:block;width:100%;height:100%;border-radius:50%;object-fit:cover;background:#ddd}
+.owner-crown{position:absolute;right:-5px;top:-9px;font-size:18px;line-height:20px;filter:drop-shadow(0 1px 1px #777);z-index:2}
+#headerAvatar{width:39px;height:39px}
 .layout{display:flex;min-height:calc(100vh - 58px)}
 .sidebar{width:205px;background:#f8f8f8;padding:15px 0;flex-shrink:0;border-right:1px solid #ddd}
 .sidebar button{display:block;width:100%;text-align:left;border:none;padding:12px 20px;background:transparent;font-size:14px}
@@ -41,7 +44,7 @@ h2{font-size:21px;font-weight:normal;margin-top:0}
 .video-card{cursor:pointer;min-width:0}
 .video-card video{width:100%;aspect-ratio:16/9;object-fit:cover;background:#222;display:block}
 .video-info{display:flex;align-items:flex-start;gap:9px;margin-top:8px}
-.video-card-avatar{width:36px;height:36px;border-radius:50%;object-fit:cover;flex-shrink:0;background:#ddd}
+.video-card-avatar{width:36px;height:36px}
 .video-info-text{min-width:0}
 .video-info-text h3{margin:0 0 5px;color:#167ac6;font-size:14px;font-weight:normal;overflow-wrap:anywhere}
 .video-info-text p{margin:3px 0;font-size:12px;color:#666;overflow-wrap:anywhere}
@@ -56,7 +59,7 @@ h2{font-size:21px;font-weight:normal;margin-top:0}
 .watch-meta{color:#666;font-size:13px;margin:5px 0}
 .watch-description{background:white;padding:15px;margin-top:15px;white-space:pre-wrap;overflow-wrap:anywhere}
 .author-line{display:flex;align-items:center;gap:10px;margin-top:15px}
-.author-line img{width:42px;height:42px;border-radius:50%;object-fit:cover}
+.author-line .avatar-wrap{width:42px;height:42px}
 .author-line button{border:none;background:transparent;color:#167ac6;padding:0;font-size:14px}
 .comments{margin-top:25px}
 .comment{background:white;padding:12px;margin:10px 0;border-bottom:1px solid #ddd;overflow-wrap:anywhere}
@@ -64,7 +67,7 @@ h2{font-size:21px;font-weight:normal;margin-top:0}
 .comment small{color:#888;margin-left:8px}
 .comment button{float:right;padding:3px 7px}
 .profile-header{background:white;padding:20px;display:flex;align-items:center;gap:20px;margin-bottom:25px;border:1px solid #ddd}
-.profile-header img{width:90px;height:90px;object-fit:cover;border-radius:50%}
+.profile-header .avatar-wrap{width:90px;height:90px}
 .profile-header p{color:#666}
 .modal{display:none;position:fixed;inset:0;background:#0009;z-index:30;align-items:center;justify-content:center;padding:15px}
 .modal.show{display:flex}
@@ -106,7 +109,9 @@ main{padding:13px}
 <button id="signInButton" onclick="openAuth()">Zaloguj się</button>
 <div id="accountArea" style="display:none">
 <button class="avatar-button" onclick="toggleAccountMenu()">
+<span class="avatar-wrap" id="headerAvatarWrap">
 <img id="headerAvatar" src="" alt="Profil">
+</span>
 </button>
 <div id="accountMenu">
 <div class="menu-user">
@@ -178,7 +183,9 @@ main{padding:13px}
 <p id="watchViews" class="watch-meta"></p>
 
 <div class="author-line">
+<span class="avatar-wrap" id="watchAvatarWrap">
 <img id="watchAvatar" src="" alt="Zdjęcie profilowe">
+</span>
 <button id="watchAuthor" onclick="openAuthorProfile()"></button>
 </div>
 
@@ -201,7 +208,9 @@ main{padding:13px}
 
 <section id="page-profile" class="page">
 <div class="profile-header">
+<span class="avatar-wrap" id="profileAvatarWrap">
 <img id="profileAvatar" src="" alt="Profil">
+</span>
 <div>
 <h2 id="profileUsername"></h2>
 <p id="profileBio"></p>
@@ -252,7 +261,8 @@ main{padding:13px}
 import {createClient} from 'https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/+esm';
 
 const SUPABASE_URL="https://fweelfzcjhfwcpqaibhl.supabase.co";
-const SUPABASE_KEY="sb_publishable_QHVthJDCjv8dd3BSvVrg_upWNMCwB";
+const SUPABASE_KEY="sb_publishable_QHVthJDCONjv8dd3BSvVrg_upWNMCwB";
+const OWNER_EMAIL="romanzegarek67@gmail.com";
 
 const supabase=createClient(SUPABASE_URL,SUPABASE_KEY);
 
@@ -261,10 +271,19 @@ let currentVideo=null;
 let currentProfileId=null;
 let videos=[];
 let profiles={};
+let ownerIds=new Set();
 let currentLikes=[];
 let comments=[];
 
 const el=id=>document.getElementById(id);
+
+function isOwnerAccount(){
+return currentUser?.email?.toLowerCase()===OWNER_EMAIL;
+}
+
+function isOwnerId(id){
+return ownerIds.has(id)||(currentUser?.id===id&&isOwnerAccount());
+}
 
 function username(id){
 return profiles[id]?.username||'Nieznany użytkownik';
@@ -282,6 +301,22 @@ function formatDate(date){
 return date?new Date(date).toLocaleDateString('pl-PL'):'';
 }
 
+function setCrown(wrap,id){
+if(!wrap)return;
+wrap.querySelectorAll('.owner-crown').forEach(x=>x.remove());
+
+if(isOwnerId(id)){
+const crown=document.createElement('span');
+crown.className='owner-crown';
+crown.textContent='👑';
+wrap.appendChild(crown);
+}
+}
+
+function setNameWithCrown(element,id){
+element.textContent=username(id)+(isOwnerId(id)?' 👑':'');
+}
+
 /* ZATRZYMYWANIE FILMU */
 
 function stopWatchPlayer(){
@@ -289,18 +324,14 @@ const player=el('watchPlayer');
 if(!player)return;
 
 player.pause();
-player.currentTime=0;
+try{player.currentTime=0;}catch(e){}
+player.removeAttribute('src');
+player.load();
 }
-
-/* ZATRZYMAJ FILM PO UKRYCIU KARTY PRZEGLĄDARKI */
 
 document.addEventListener('visibilitychange',()=>{
-if(document.hidden){
-stopWatchPlayer();
-}
+if(document.hidden)stopWatchPlayer();
 });
-
-/* ZATRZYMAJ FILM PRZY OPUSZCZANIU STRONY */
 
 window.addEventListener('pagehide',stopWatchPlayer);
 
@@ -322,11 +353,7 @@ if(!e.target.closest('#accountArea'))closeAccountMenu();
 /* NAWIGACJA */
 
 window.showPage=function(page){
-
-// Najważniejsza zmiana: film zatrzymuje się po opuszczeniu oglądania.
-if(page!=='watch'){
-stopWatchPlayer();
-}
+if(page!=='watch')stopWatchPlayer();
 
 document.querySelectorAll('.page').forEach(s=>s.classList.remove('active'));
 
@@ -412,10 +439,13 @@ await loadOrCreateProfile();
 const p=profiles[currentUser.id];
 
 el('headerAvatar').src=avatarUrl(p);
-el('menuUsername').textContent=p?.username||'Użytkownik';
+setCrown(el('headerAvatarWrap'),currentUser.id);
+
+setNameWithCrown(el('menuUsername'),currentUser.id);
 el('menuEmail').textContent=currentUser.email||'';
 }else{
 el('accountMenu').style.display='none';
+ownerIds.clear();
 }
 
 renderVideos();
@@ -463,14 +493,35 @@ return;
 }
 
 profiles={};
+ownerIds=new Set();
+
 (data||[]).forEach(p=>profiles[p.id]=p);
+
+/* Sprawdzenie, które konto należy do właściciela */
+const checks=await Promise.all(
+(data||[]).map(async p=>{
+const {data:result,error:rpcError}=await supabase.rpc(
+'is_site_owner',
+{p_user_id:p.id}
+);
+
+if(!rpcError&&result===true){
+ownerIds.add(p.id);
+}
+})
+);
+
+if(currentUser&&isOwnerAccount()){
+ownerIds.add(currentUser.id);
+}
 
 if(currentUser){
 const p=profiles[currentUser.id];
 
 if(p){
 el('headerAvatar').src=avatarUrl(p);
-el('menuUsername').textContent=p.username||'Użytkownik';
+setCrown(el('headerAvatarWrap'),currentUser.id);
+setNameWithCrown(el('menuUsername'),currentUser.id);
 }
 }
 
@@ -505,7 +556,9 @@ return;
 }
 
 el('profileAvatar').src=avatarUrl(p);
-el('profileUsername').textContent=p.username||'Nieznany użytkownik';
+setCrown(el('profileAvatarWrap'),id);
+setNameWithCrown(el('profileUsername'),id);
+
 el('profileBio').textContent=p.bio||'';
 el('profileDate').textContent='Dołączył: '+formatDate(p.created_at);
 
@@ -605,10 +658,14 @@ player.playsInline=true;
 const info=document.createElement('div');
 info.className='video-info';
 
+const avatarWrap=document.createElement('span');
+avatarWrap.className='avatar-wrap video-card-avatar';
+
 const avatar=document.createElement('img');
-avatar.className='video-card-avatar';
 avatar.src=avatarUrl(profiles[video.user_id]);
 avatar.alt='Profil';
+avatarWrap.appendChild(avatar);
+setCrown(avatarWrap,video.user_id);
 
 const text=document.createElement('div');
 text.className='video-info-text';
@@ -617,13 +674,13 @@ const title=document.createElement('h3');
 title.textContent=video.title;
 
 const author=document.createElement('p');
-author.textContent=username(video.user_id);
+author.textContent=username(video.user_id)+(isOwnerId(video.user_id)?' 👑':'');
 
 const views=document.createElement('p');
 views.textContent=Number(video.views||0).toLocaleString('pl-PL')+' wyświetleń';
 
 text.append(title,author,views);
-info.append(avatar,text);
+info.append(avatarWrap,text);
 card.append(player,info);
 
 card.onclick=()=>openVideo(video.id);
@@ -739,7 +796,7 @@ alert('Film został dodany!');
 /* OGLĄDANIE FILMÓW */
 
 window.openVideo=async function(id){
-const video=videos.find(v=>v.id===id);
+const video=videos.find(v=>String(v.id)===String(id));
 
 if(!video)return;
 
@@ -766,9 +823,11 @@ renderVideos();
 async function displayVideo(video){
 currentVideo=video;
 
-const owner=currentUser&&currentUser.id===video.user_id;
+const canDelete=currentUser&&(
+video.user_id===currentUser.id||isOwnerAccount()
+);
 
-el('deleteVideoButton').style.display=owner?'inline-block':'none';
+el('deleteVideoButton').style.display=canDelete?'inline-block':'none';
 el('deleteVideoButton').disabled=false;
 el('deleteVideoButton').textContent='🗑️ Usuń film';
 
@@ -781,10 +840,12 @@ el('watchTitle').textContent=video.title;
 el('watchDate').textContent=formatDate(video.created_at);
 el('watchViews').textContent=Number(video.views||0).toLocaleString('pl-PL')+' wyświetleń';
 
-el('watchAuthor').textContent=username(video.user_id);
+setNameWithCrown(el('watchAuthor'),video.user_id);
 el('watchAuthor').dataset.userId=video.user_id;
 
 el('watchAvatar').src=avatarUrl(profiles[video.user_id]);
+setCrown(el('watchAvatarWrap'),video.user_id);
+
 el('watchDescription').textContent=video.description||'Brak opisu.';
 
 showPage('watch');
@@ -806,8 +867,10 @@ alert('Najpierw się zaloguj.');
 return;
 }
 
-if(currentVideo.user_id!==currentUser.id){
-alert('Możesz usuwać tylko własne filmy.');
+const canDelete=currentVideo.user_id===currentUser.id||isOwnerAccount();
+
+if(!canDelete){
+alert('Nie masz uprawnień do usunięcia tego filmu.');
 return;
 }
 
@@ -821,11 +884,37 @@ const button=el('deleteVideoButton');
 button.disabled=true;
 button.textContent='Usuwanie...';
 
+/* Najpierw usuwamy komentarze */
+const {error:commentsError}=await supabase
+.from('video_comments')
+.delete()
+.eq('video_id',video.id);
+
+if(commentsError){
+alert('Nie udało się usunąć komentarzy: '+commentsError.message);
+button.disabled=false;
+button.textContent='🗑️ Usuń film';
+return;
+}
+
+/* Następnie polubienia */
+const {error:likesError}=await supabase
+.from('video_likes')
+.delete()
+.eq('video_id',video.id);
+
+if(likesError){
+alert('Nie udało się usunąć polubień: '+likesError.message);
+button.disabled=false;
+button.textContent='🗑️ Usuń film';
+return;
+}
+
+/* Usuwanie wpisu filmu */
 const {data,error}=await supabase
 .from('videos')
 .delete()
 .eq('id',video.id)
-.eq('user_id',currentUser.id)
 .select('id');
 
 if(error||!data||data.length===0){
@@ -835,17 +924,16 @@ button.textContent='🗑️ Usuń film';
 return;
 }
 
+/* Usuwanie pliku z Storage */
 const {error:storageError}=await supabase
 .storage
 .from('videos')
 .remove([video.storage_path]);
 
-videos=videos.filter(v=>v.id!==video.id);
+videos=videos.filter(v=>String(v.id)!==String(video.id));
 currentVideo=null;
 
 stopWatchPlayer();
-el('watchPlayer').removeAttribute('src');
-el('watchPlayer').load();
 
 el('commentsList').innerHTML='';
 el('commentInput').value='';
@@ -959,7 +1047,7 @@ const item=document.createElement('div');
 item.className='comment';
 
 const author=document.createElement('strong');
-author.textContent=username(comment.user_id);
+setNameWithCrown(author,comment.user_id);
 author.style.cursor='pointer';
 author.onclick=()=>openProfile(comment.user_id);
 
@@ -1033,9 +1121,9 @@ const hash=location.hash;
 
 if(hash.startsWith('#video/')){
 const id=hash.replace('#video/','');
-const video=videos.find(v=>v.id===id);
+const video=videos.find(v=>String(v.id)===String(id));
 
-if(video){
+if(video&&currentVideo?.id!==video.id){
 await openVideoWithoutHistory(video);
 }
 }else if(hash.startsWith('#profile/')){
@@ -1047,8 +1135,6 @@ currentProfileId=id;
 showPage('profile');
 await renderProfile(id);
 }else{
-// Gdy użytkownik wróci do strony bez adresu filmu,
-// zatrzymujemy odtwarzanie.
 stopWatchPlayer();
 }
 }
