@@ -22,14 +22,18 @@ header {
     border-bottom: 1px solid #ccc;
     display: flex;
     align-items: center;
-    padding: 0 25px;
-    gap: 25px;
+    padding: 0 20px;
+    gap: 20px;
+    position: sticky;
+    top: 0;
+    z-index: 5;
 }
 
 .logo-image {
     width: 180px;
     height: 45px;
     object-fit: contain;
+    cursor: pointer;
 }
 
 .search {
@@ -40,7 +44,8 @@ header {
 
 .search input {
     flex: 1;
-    padding: 8px;
+    min-width: 0;
+    padding: 9px;
     border: 1px solid #bbb;
 }
 
@@ -52,9 +57,13 @@ button { cursor: pointer; }
     color: white;
     border: 0;
     padding: 10px 16px;
+    white-space: nowrap;
 }
 
-.layout { display: flex; }
+.layout {
+    display: flex;
+    min-height: calc(100vh - 60px);
+}
 
 nav {
     width: 200px;
@@ -64,13 +73,17 @@ nav {
 
 nav a {
     display: block;
-    padding: 12px;
+    padding: 13px;
     color: #333;
     text-decoration: none;
     font-size: 14px;
+    cursor: pointer;
 }
 
-nav a:hover { background: #ddd; }
+nav a:hover,
+nav a.active {
+    background: #ddd;
+}
 
 main {
     flex: 1;
@@ -91,17 +104,18 @@ h2 {
 .videos {
     display: grid;
     grid-template-columns: repeat(auto-fill, minmax(190px, 1fr));
-    gap: 20px;
+    gap: 22px;
 }
 
-.video { min-width: 0; }
+.video {
+    min-width: 0;
+    cursor: pointer;
+}
 
 .thumbnail {
     width: 100%;
     aspect-ratio: 16 / 9;
-    background: #ddd;
-    display: grid;
-    place-items: center;
+    background: #222;
     overflow: hidden;
 }
 
@@ -109,13 +123,14 @@ h2 {
     width: 100%;
     height: 100%;
     object-fit: contain;
-    background: black;
+    pointer-events: none;
 }
 
 .video h3 {
     font-size: 14px;
     color: #167ac6;
     overflow-wrap: anywhere;
+    margin-bottom: 5px;
 }
 
 .video p {
@@ -124,10 +139,23 @@ h2 {
     overflow-wrap: anywhere;
 }
 
+.video:hover h3 {
+    text-decoration: underline;
+}
+
+/* ZAKŁADKI */
+
+.tab {
+    display: none;
+}
+
+.tab.active {
+    display: block;
+}
+
 /* DODAWANIE FILMÓW */
 
 #uploadSection {
-    display: none;
     border: 1px solid #ccc;
     padding: 15px;
     margin-bottom: 25px;
@@ -156,9 +184,39 @@ h2 {
     padding: 11px 20px;
 }
 
-#uploadMessage {
+#uploadMessage,
+#message {
     font-size: 13px;
     overflow-wrap: anywhere;
+}
+
+/* STRONA FILMU */
+
+#watchPlayer {
+    width: 100%;
+    max-height: 650px;
+    background: black;
+}
+
+.watch-title {
+    font-size: 22px;
+    margin-top: 15px;
+    overflow-wrap: anywhere;
+}
+
+.watch-info {
+    background: #f5f5f5;
+    padding: 15px;
+    margin-top: 15px;
+    font-size: 14px;
+    overflow-wrap: anywhere;
+}
+
+.backButton {
+    background: #eee;
+    border: 1px solid #ccc;
+    padding: 9px 15px;
+    margin-bottom: 15px;
 }
 
 /* LOGOWANIE */
@@ -214,20 +272,20 @@ h2 {
     font-size: 20px;
 }
 
-#message {
-    font-size: 13px;
-    overflow-wrap: anywhere;
-}
-
 @media(max-width:650px) {
     header {
         padding: 0 8px;
         gap: 8px;
     }
 
-    .logo-image { width: 110px; }
+    .logo-image { width: 105px; }
 
     nav { width: 115px; }
+
+    nav a {
+        padding: 10px 6px;
+        font-size: 12px;
+    }
 
     main {
         margin: 8px;
@@ -236,6 +294,7 @@ h2 {
 
     .videos {
         grid-template-columns: repeat(2, 1fr);
+        gap: 12px;
     }
 }
 </style>
@@ -244,7 +303,10 @@ h2 {
 <body>
 
 <header>
-    <img src="GDtube.webp" class="logo-image" alt="ChlopakiGDTube">
+    <img src="GDtube.webp"
+         class="logo-image"
+         alt="ChlopakiGDTube"
+         id="logo">
 
     <div class="search">
         <input id="searchInput" placeholder="Szukaj filmów...">
@@ -257,61 +319,85 @@ h2 {
 <div class="layout">
 
 <nav>
-    <a href="#">🏠 Strona główna</a>
-    <a href="#videosSection">🔥 Popularne</a>
-    <a href="#videosSection">📺 Filmy</a>
-    <a href="#uploadSection" id="uploadLink">⬆ Dodaj film</a>
+    <a class="active" data-tab="home">🏠 Strona główna</a>
+    <a data-tab="all">📺 Wszystkie filmy</a>
+    <a data-tab="newest">🆕 Najnowsze</a>
+    <a data-tab="my">👤 Moje filmy</a>
+    <a data-tab="upload">⬆ Dodaj film</a>
 </nav>
 
 <main>
 
-    <section id="uploadSection">
+    <section id="homeTab" class="tab active">
+        <h2>Polecane filmy</h2>
+        <div class="videos" id="homeVideos"></div>
+    </section>
+
+    <section id="allTab" class="tab">
+        <h2>Wszystkie filmy</h2>
+        <div class="videos" id="allVideos"></div>
+    </section>
+
+    <section id="newestTab" class="tab">
+        <h2>Najnowsze filmy</h2>
+        <div class="videos" id="newestVideos"></div>
+    </section>
+
+    <section id="myTab" class="tab">
+        <h2>Moje filmy</h2>
+        <div class="videos" id="myVideos"></div>
+    </section>
+
+    <section id="uploadTab" class="tab">
         <h2>Dodaj nowy film</h2>
 
         <form id="uploadForm">
+            <input id="videoTitle"
+                   placeholder="Tytuł filmu"
+                   maxlength="100"
+                   required>
 
-            <input
-                id="videoTitle"
-                type="text"
-                placeholder="Tytuł filmu"
-                maxlength="100"
-                required
-            >
-
-            <textarea
-                id="videoDescription"
-                placeholder="Opis filmu..."
-                maxlength="1000"
-            ></textarea>
+            <textarea id="videoDescription"
+                      placeholder="Opis filmu..."
+                      maxlength="1000"></textarea>
 
             <label>Wybierz plik wideo:</label>
 
-            <input
-                id="videoFile"
-                type="file"
-                accept="video/mp4,video/webm,video/ogg"
-                required
-            >
+            <input id="videoFile"
+                   type="file"
+                   accept="video/mp4,video/webm,video/ogg"
+                   required>
 
             <p style="font-size:12px;color:#888">
-                Maksymalny rozmiar pliku: 50 MB.
-                Obsługiwane formaty: MP4, WebM, OGG.
+                Maksymalny rozmiar: 50 MB.
             </p>
 
             <button class="uploadButton" id="uploadButton">
                 Prześlij film
             </button>
-
         </form>
 
         <p id="uploadMessage"></p>
     </section>
 
-    <section id="videosSection">
-        <h2>Polecane filmy</h2>
+    <section id="watchTab" class="tab">
+        <button class="backButton" id="backButton">
+            ← Wróć do filmów
+        </button>
 
-        <div class="videos" id="videosList">
-            <p>Ładowanie filmów...</p>
+        <video id="watchPlayer"
+               controls
+               playsinline
+               preload="metadata"></video>
+
+        <h1 class="watch-title" id="watchTitle"></h1>
+
+        <div class="watch-info">
+            <p id="watchAuthor"></p>
+            <p id="watchDate"></p>
+            <hr>
+            <h3>Opis filmu</h3>
+            <p id="watchDescription"></p>
         </div>
     </section>
 
@@ -322,13 +408,11 @@ h2 {
 
 <div class="modal" id="modal">
     <div class="modal-box">
-
         <button class="close" id="closeModal">✕</button>
 
         <h2 id="modalTitle">Logowanie</h2>
 
         <form id="authForm">
-
             <input id="username"
                    placeholder="Nazwa użytkownika"
                    autocomplete="username"
@@ -337,14 +421,13 @@ h2 {
             <input id="email"
                    type="email"
                    placeholder="Adres e-mail"
-                   autocomplete="email"
                    required>
 
             <input id="password"
                    type="password"
                    placeholder="Hasło"
-                   autocomplete="current-password"
-                   required minlength="6">
+                   minlength="6"
+                   required>
 
             <button class="action" id="submitButton">
                 Zaloguj się
@@ -356,7 +439,6 @@ h2 {
         </button>
 
         <p id="message"></p>
-
     </div>
 </div>
 
@@ -368,54 +450,97 @@ from "https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/+esm";
 const SUPABASE_URL = "https://fweelfzcjhfwcpqaibhl.supabase.co";
 const SUPABASE_KEY = "sb_publishable_QHVthJDCONjv8dd3BSvVrg_upWNMCwB";
 
-const supabase = createClient(
-    SUPABASE_URL,
-    SUPABASE_KEY
-);
+const supabase = createClient(SUPABASE_URL, SUPABASE_KEY);
 
-// ELEMENTY STRONY
+// ELEMENTY
 
-const modal = document.getElementById("modal");
-const accountButton = document.getElementById("accountButton");
-const authForm = document.getElementById("authForm");
-const message = document.getElementById("message");
-
-const uploadSection = document.getElementById("uploadSection");
-const uploadForm = document.getElementById("uploadForm");
-const uploadMessage = document.getElementById("uploadMessage");
-const uploadButton = document.getElementById("uploadButton");
-
-const videosList = document.getElementById("videosList");
+const $ = id => document.getElementById(id);
 
 let registerMode = false;
-
-// KOMUNIKATY
+let currentUser = null;
+let allVideos = [];
+let previousTab = "home";
 
 function showMessage(text, color = "#333") {
-    message.textContent = text;
-    message.style.color = color;
+    $("message").textContent = text;
+    $("message").style.color = color;
 }
 
-// LOGOWANIE I REJESTRACJA
+function showUploadMessage(text, color = "#333") {
+    $("uploadMessage").textContent = text;
+    $("uploadMessage").style.color = color;
+}
+
+// ZAKŁADKI
+
+function showTab(name) {
+    document.querySelectorAll(".tab").forEach(tab => {
+        tab.classList.remove("active");
+    });
+
+    document.querySelectorAll("nav a").forEach(link => {
+        link.classList.toggle("active", link.dataset.tab === name);
+    });
+
+    const tab = $(name + "Tab");
+    if (tab) tab.classList.add("active");
+
+    if (name !== "watch") {
+        previousTab = name;
+    }
+}
+
+document.querySelectorAll("nav a").forEach(link => {
+    link.addEventListener("click", () => {
+        const name = link.dataset.tab;
+
+        if (name === "upload" && !currentUser) {
+            setMode(false);
+            $("modal").style.display = "flex";
+            showMessage("Zaloguj się, aby dodawać filmy.");
+            return;
+        }
+
+        if (name === "my" && !currentUser) {
+            setMode(false);
+            $("modal").style.display = "flex";
+            showMessage("Zaloguj się, aby zobaczyć swoje filmy.");
+            return;
+        }
+
+        showTab(name);
+
+        if (name === "my") renderMyVideos();
+    });
+});
+
+// LOGO WRACA NA STRONĘ GŁÓWNĄ
+
+$("logo").addEventListener("click", () => {
+    location.hash = "";
+    showTab("home");
+});
+
+// LOGOWANIE
 
 function setMode(register) {
     registerMode = register;
 
-    document.getElementById("modalTitle").textContent =
+    $("modalTitle").textContent =
         register ? "Rejestracja" : "Logowanie";
 
-    document.getElementById("submitButton").textContent =
+    $("submitButton").textContent =
         register ? "Utwórz konto" : "Zaloguj się";
 
-    document.getElementById("username").style.display =
+    $("username").style.display =
         register ? "block" : "none";
 
-    document.getElementById("username").required = register;
+    $("username").required = register;
 
-    document.getElementById("password").autocomplete =
+    $("password").autocomplete =
         register ? "new-password" : "current-password";
 
-    document.getElementById("switchMode").textContent =
+    $("switchMode").textContent =
         register
         ? "Masz już konto? Zaloguj się"
         : "Nie masz konta? Zarejestruj się";
@@ -423,46 +548,36 @@ function setMode(register) {
     showMessage("");
 }
 
-accountButton.addEventListener("click", async () => {
-    const { data } = await supabase.auth.getSession();
-
-    if (data.session) {
+$("accountButton").addEventListener("click", async () => {
+    if (currentUser) {
         const { error } = await supabase.auth.signOut();
-
-        if (error) {
-            alert(error.message);
-        } else {
-            uploadSection.style.display = "none";
-        }
+        if (error) alert(error.message);
     } else {
         setMode(false);
-        modal.style.display = "flex";
+        $("modal").style.display = "flex";
     }
 });
 
-document.getElementById("closeModal").addEventListener("click", () => {
-    modal.style.display = "none";
+$("closeModal").addEventListener("click", () => {
+    $("modal").style.display = "none";
 });
 
-document.getElementById("switchMode").addEventListener("click", () => {
+$("switchMode").addEventListener("click", () => {
     setMode(!registerMode);
 });
 
-authForm.addEventListener("submit", async (event) => {
+$("authForm").addEventListener("submit", async event => {
     event.preventDefault();
 
-    const email = document.getElementById("email").value.trim();
-    const password = document.getElementById("password").value;
-    const username = document.getElementById("username").value.trim();
+    const email = $("email").value.trim();
+    const password = $("password").value;
+    const username = $("username").value.trim();
 
-    const submitButton = document.getElementById("submitButton");
-
-    submitButton.disabled = true;
+    $("submitButton").disabled = true;
     showMessage("Proszę czekać...");
 
     try {
         if (registerMode) {
-
             if (username.length < 3) {
                 throw new Error("Nazwa musi mieć minimum 3 znaki.");
             }
@@ -478,16 +593,12 @@ authForm.addEventListener("submit", async (event) => {
             if (error) throw error;
 
             if (data.session) {
-                showMessage("Konto utworzone!", "green");
+                $("modal").style.display = "none";
+                alert("Konto utworzone!");
             } else {
-                showMessage(
-                    "Sprawdź pocztę i potwierdź konto.",
-                    "green"
-                );
+                showMessage("Sprawdź pocztę i potwierdź konto.", "green");
             }
-
         } else {
-
             const { error } = await supabase.auth.signInWithPassword({
                 email,
                 password
@@ -495,47 +606,218 @@ authForm.addEventListener("submit", async (event) => {
 
             if (error) throw error;
 
-            showMessage("Zalogowano pomyślnie!", "green");
+            $("modal").style.display = "none";
         }
-
     } catch (error) {
         showMessage(error.message, "red");
     } finally {
-        submitButton.disabled = false;
+        $("submitButton").disabled = false;
     }
 });
 
-// AKTUALIZACJA KONTA
+// STAN KONTA
 
 function updateAccount(user) {
-    if (user) {
-        const username =
-            user.user_metadata?.username || user.email;
+    currentUser = user;
 
-        accountButton.textContent = username + " | Wyloguj";
-        uploadSection.style.display = "block";
+    if (user) {
+        const username = user.user_metadata?.username || user.email;
+        $("accountButton").textContent = username + " | Wyloguj";
     } else {
-        accountButton.textContent = "Zaloguj się";
-        uploadSection.style.display = "none";
+        $("accountButton").textContent = "Zaloguj się";
+
+        if ($("myTab").classList.contains("active")) {
+            showTab("home");
+        }
+
+        if ($("uploadTab").classList.contains("active")) {
+            showTab("home");
+        }
     }
 }
 
 supabase.auth.onAuthStateChange((_event, session) => {
     updateAccount(session?.user ?? null);
+    renderMyVideos();
 });
 
-const { data: initialSession } = await supabase.auth.getSession();
+const { data: sessionData } = await supabase.auth.getSession();
+updateAccount(sessionData.session?.user ?? null);
 
-updateAccount(initialSession.session?.user ?? null);
+// TWORZENIE KART FILMÓW
+
+function createVideoCard(video) {
+    const card = document.createElement("div");
+    card.className = "video";
+
+    const thumbnail = document.createElement("div");
+    thumbnail.className = "thumbnail";
+
+    const player = document.createElement("video");
+    player.src = getVideoUrl(video.storage_path);
+    player.preload = "metadata";
+    player.muted = true;
+
+    const title = document.createElement("h3");
+    title.textContent = video.title;
+
+    const description = document.createElement("p");
+    description.textContent =
+        video.description || "Brak opisu";
+
+    const author = document.createElement("p");
+    author.textContent =
+        "Autor: " + video.user_id.substring(0, 8);
+
+    thumbnail.appendChild(player);
+    card.append(thumbnail, title, description, author);
+
+    card.addEventListener("click", () => {
+        openVideo(video);
+    });
+
+    return card;
+}
+
+function getVideoUrl(path) {
+    const { data } = supabase.storage
+        .from("videos")
+        .getPublicUrl(path);
+
+    return data.publicUrl;
+}
+
+// ŁADOWANIE FILMÓW
+
+async function loadVideos() {
+    $("homeVideos").innerHTML = "<p>Ładowanie filmów...</p>";
+    $("allVideos").innerHTML = "<p>Ładowanie filmów...</p>";
+    $("newestVideos").innerHTML = "<p>Ładowanie filmów...</p>";
+
+    try {
+        const { data, error } = await supabase
+            .from("videos")
+            .select("*")
+            .order("created_at", { ascending: false });
+
+        if (error) throw error;
+
+        allVideos = data || [];
+
+        renderVideos();
+    } catch (error) {
+        const errorText = "Błąd ładowania: " + error.message;
+
+        $("homeVideos").textContent = errorText;
+        $("allVideos").textContent = errorText;
+        $("newestVideos").textContent = errorText;
+    }
+}
+
+function fillVideoList(element, videos) {
+    element.innerHTML = "";
+
+    if (!videos.length) {
+        element.textContent = "Nie znaleziono filmów.";
+        return;
+    }
+
+    videos.forEach(video => {
+        element.appendChild(createVideoCard(video));
+    });
+}
+
+function renderVideos() {
+    fillVideoList($("homeVideos"), allVideos.slice(0, 8));
+    fillVideoList($("allVideos"), allVideos);
+    fillVideoList($("newestVideos"), allVideos);
+    renderMyVideos();
+}
+
+function renderMyVideos() {
+    if (!currentUser) {
+        $("myVideos").textContent = "Zaloguj się, aby zobaczyć swoje filmy.";
+        return;
+    }
+
+    const mine = allVideos.filter(video =>
+        video.user_id === currentUser.id
+    );
+
+    fillVideoList($("myVideos"), mine);
+}
+
+// OTWIERANIE FILMU
+
+function openVideo(video) {
+    if (!video) return;
+
+    $("watchPlayer").pause();
+    $("watchPlayer").src = getVideoUrl(video.storage_path);
+    $("watchPlayer").load();
+
+    $("watchTitle").textContent = video.title;
+    $("watchAuthor").textContent =
+        "Autor: " + video.user_id.substring(0, 8);
+
+    $("watchDescription").textContent =
+        video.description || "Brak opisu.";
+
+    $("watchDate").textContent = video.created_at
+        ? "Dodano: " + new Date(video.created_at).toLocaleDateString("pl-PL")
+        : "";
+
+    previousTab = "home";
+
+    location.hash = "film/" + encodeURIComponent(video.id);
+    showTab("watch");
+}
+
+function handleHash() {
+    const hash = location.hash;
+
+    if (!hash.startsWith("#film/")) {
+        $("watchPlayer").pause();
+        $("watchPlayer").removeAttribute("src");
+        $("watchPlayer").load();
+
+        showTab("home");
+        return;
+    }
+
+    const id = decodeURIComponent(hash.slice(6));
+    const video = allVideos.find(item => String(item.id) === id);
+
+    if (video) {
+        $("watchPlayer").src = getVideoUrl(video.storage_path);
+        $("watchPlayer").load();
+
+        $("watchTitle").textContent = video.title;
+        $("watchAuthor").textContent =
+            "Autor: " + video.user_id.substring(0, 8);
+        $("watchDescription").textContent =
+            video.description || "Brak opisu.";
+        $("watchDate").textContent = video.created_at
+            ? "Dodano: " + new Date(video.created_at).toLocaleDateString("pl-PL")
+            : "";
+
+        showTab("watch");
+    }
+}
+
+$("backButton").addEventListener("click", () => {
+    location.hash = "";
+});
 
 // DODAWANIE FILMÓW
 
-uploadForm.addEventListener("submit", async (event) => {
+$("uploadForm").addEventListener("submit", async event => {
     event.preventDefault();
 
-    uploadButton.disabled = true;
-    uploadMessage.style.color = "#333";
-    uploadMessage.textContent = "Przesyłanie filmu...";
+    $("uploadButton").disabled = true;
+    showUploadMessage("Przesyłanie filmu...");
+
+    let filePath = null;
 
     try {
         const { data: sessionData, error: sessionError } =
@@ -545,22 +827,13 @@ uploadForm.addEventListener("submit", async (event) => {
 
         const user = sessionData.session?.user;
 
-        if (!user) {
-            throw new Error("Musisz być zalogowany!");
-        }
+        if (!user) throw new Error("Musisz być zalogowany!");
 
-        const title =
-            document.getElementById("videoTitle").value.trim();
+        const title = $("videoTitle").value.trim();
+        const description = $("videoDescription").value.trim();
+        const file = $("videoFile").files[0];
 
-        const description =
-            document.getElementById("videoDescription").value.trim();
-
-        const file =
-            document.getElementById("videoFile").files[0];
-
-        if (!file) {
-            throw new Error("Wybierz plik wideo!");
-        }
+        if (!file) throw new Error("Wybierz plik wideo!");
 
         const allowedTypes = [
             "video/mp4",
@@ -569,19 +842,17 @@ uploadForm.addEventListener("submit", async (event) => {
         ];
 
         if (!allowedTypes.includes(file.type)) {
-            throw new Error("Wybierz plik MP4, WebM lub OGG.");
+            throw new Error("Wybierz MP4, WebM lub OGG.");
         }
 
         if (file.size > 50 * 1024 * 1024) {
-            throw new Error("Plik jest za duży. Maksimum to 50 MB.");
+            throw new Error("Maksymalny rozmiar pliku to 50 MB.");
         }
 
         const extension = file.name.split(".").pop().toLowerCase();
 
-        const filePath =
-            user.id + "/" + crypto.randomUUID() + "." + extension;
-
-        // WYSYŁANIE PLIKU DO STORAGE
+        filePath = user.id + "/" +
+            crypto.randomUUID() + "." + extension;
 
         const { error: storageError } = await supabase.storage
             .from("videos")
@@ -592,125 +863,61 @@ uploadForm.addEventListener("submit", async (event) => {
 
         if (storageError) throw storageError;
 
-        // ZAPIS INFORMACJI O FILMIE W BAZIE
-
         const { error: databaseError } = await supabase
             .from("videos")
             .insert({
                 user_id: user.id,
-                title: title,
-                description: description,
+                title,
+                description,
                 storage_path: filePath
             });
 
         if (databaseError) {
-            // Spróbuj usunąć plik, jeśli zapis w bazie się nie uda.
             await supabase.storage.from("videos").remove([filePath]);
+            filePath = null;
             throw databaseError;
         }
 
-        uploadMessage.style.color = "green";
-        uploadMessage.textContent = "Film został dodany!";
+        showUploadMessage("Film został dodany!", "green");
 
-        uploadForm.reset();
+        $("uploadForm").reset();
 
         await loadVideos();
+        showTab("all");
 
     } catch (error) {
-        uploadMessage.style.color = "red";
-        uploadMessage.textContent = "Błąd: " + error.message;
+        showUploadMessage("Błąd: " + error.message, "red");
     } finally {
-        uploadButton.disabled = false;
+        $("uploadButton").disabled = false;
     }
 });
-
-// WYŚWIETLANIE FILMÓW
-
-async function loadVideos() {
-
-    videosList.innerHTML = "<p>Ładowanie filmów...</p>";
-
-    try {
-        const { data, error } = await supabase
-            .from("videos")
-            .select("*")
-            .order("created_at", { ascending: false });
-
-        if (error) throw error;
-
-        videosList.innerHTML = "";
-
-        if (!data || data.length === 0) {
-            videosList.innerHTML = "<p>Nie dodano jeszcze żadnych filmów.</p>";
-            return;
-        }
-
-        for (const video of data) {
-
-            const { data: urlData } = supabase.storage
-                .from("videos")
-                .getPublicUrl(video.storage_path);
-
-            const card = document.createElement("div");
-            card.className = "video";
-
-            const thumbnail = document.createElement("div");
-            thumbnail.className = "thumbnail";
-
-            const player = document.createElement("video");
-            player.src = urlData.publicUrl;
-            player.controls = true;
-            player.preload = "metadata";
-
-            const title = document.createElement("h3");
-            title.textContent = video.title;
-
-            const description = document.createElement("p");
-            description.textContent =
-                video.description || "Brak opisu";
-
-            const author = document.createElement("p");
-            author.textContent = "Autor: " +
-                (video.user_id.substring(0, 8));
-
-            thumbnail.appendChild(player);
-            card.appendChild(thumbnail);
-            card.appendChild(title);
-            card.appendChild(description);
-            card.appendChild(author);
-
-            videosList.appendChild(card);
-        }
-
-    } catch (error) {
-        videosList.textContent =
-            "Nie udało się załadować filmów: " + error.message;
-    }
-}
 
 // WYSZUKIWANIE
 
-document.getElementById("searchButton").addEventListener("click", () => {
-    const query =
-        document.getElementById("searchInput").value.toLowerCase();
+function searchVideos() {
+    const query = $("searchInput").value.toLowerCase().trim();
 
-    document.querySelectorAll(".video").forEach(card => {
-        card.style.display =
-            card.textContent.toLowerCase().includes(query)
-            ? ""
-            : "none";
-    });
+    const results = allVideos.filter(video =>
+        (video.title || "").toLowerCase().includes(query) ||
+        (video.description || "").toLowerCase().includes(query)
+    );
+
+    showTab("all");
+    fillVideoList($("allVideos"), results);
+}
+
+$("searchButton").addEventListener("click", searchVideos);
+
+$("searchInput").addEventListener("keydown", event => {
+    if (event.key === "Enter") searchVideos();
 });
 
-document.getElementById("searchInput").addEventListener("keydown", (event) => {
-    if (event.key === "Enter") {
-        document.getElementById("searchButton").click();
-    }
-});
+window.addEventListener("hashchange", handleHash);
 
 // START
 
 await loadVideos();
+handleHash();
 
 </script>
 
