@@ -7,9 +7,7 @@
 <title>ChłopakiGDTube</title>
 
 <style>
-* {
-    box-sizing: border-box;
-}
+* { box-sizing: border-box; }
 
 body {
     margin: 0;
@@ -71,19 +69,66 @@ button {
     padding: 8px 13px;
 }
 
-button:hover {
-    background: #e8e8e8;
-}
+button:hover { background: #e8e8e8; }
 
-.search button {
-    min-width: 65px;
-}
+.search button { min-width: 65px; }
 
 .header-buttons {
     margin-left: auto;
-    display: flex;
-    gap: 8px;
+    position: relative;
 }
+
+#accountArea { position: relative; }
+
+#headerAvatar {
+    width: 39px;
+    height: 39px;
+    border-radius: 50%;
+    object-fit: cover;
+    display: block;
+}
+
+.avatar-button {
+    border: 0;
+    background: transparent;
+    padding: 2px;
+    border-radius: 50%;
+}
+
+.avatar-button:hover { background: #eee; }
+
+#accountMenu {
+    display: none;
+    position: absolute;
+    right: 0;
+    top: 48px;
+    width: 210px;
+    background: white;
+    border: 1px solid #ddd;
+    box-shadow: 0 3px 10px #0002;
+    z-index: 20;
+}
+
+.menu-user {
+    padding: 13px;
+    border-bottom: 1px solid #ddd;
+    overflow-wrap: anywhere;
+}
+
+.menu-user strong { display: block; }
+
+.menu-user small { color: #777; }
+
+#accountMenu button {
+    display: block;
+    width: 100%;
+    text-align: left;
+    border: 0;
+    background: white;
+    padding: 12px;
+}
+
+#accountMenu button:hover { background: #eee; }
 
 .layout {
     display: flex;
@@ -120,13 +165,8 @@ main {
     max-width: 1400px;
 }
 
-.page {
-    display: none;
-}
-
-.page.active {
-    display: block;
-}
+.page { display: none; }
+.page.active { display: block; }
 
 h2 {
     font-size: 21px;
@@ -140,10 +180,7 @@ h2 {
     gap: 22px 16px;
 }
 
-.video-card {
-    cursor: pointer;
-    min-width: 0;
-}
+.video-card { cursor: pointer; min-width: 0; }
 
 .video-card video {
     width: 100%;
@@ -169,9 +206,7 @@ h2 {
     background: #ddd;
 }
 
-.video-info-text {
-    min-width: 0;
-}
+.video-info-text { min-width: 0; }
 
 .video-info-text h3 {
     margin: 0 0 5px;
@@ -204,10 +239,7 @@ h2 {
     font-family: Arial, sans-serif;
 }
 
-.form-box textarea {
-    min-height: 100px;
-    resize: vertical;
-}
+.form-box textarea { min-height: 100px; resize: vertical; }
 
 .primary {
     background: #238b52;
@@ -215,9 +247,7 @@ h2 {
     border: none;
 }
 
-.primary:hover {
-    background: #176d3d;
-}
+.primary:hover { background: #176d3d; }
 
 #watchPlayer {
     width: 100%;
@@ -226,13 +256,9 @@ h2 {
     display: block;
 }
 
-.watch-content {
-    max-width: 950px;
-}
+.watch-content { max-width: 950px; }
 
-.watch-content h2 {
-    margin: 15px 0 8px;
-}
+.watch-content h2 { margin: 15px 0 8px; }
 
 .watch-meta {
     color: #666;
@@ -270,9 +296,7 @@ h2 {
     font-size: 14px;
 }
 
-.comments {
-    margin-top: 25px;
-}
+.comments { margin-top: 25px; }
 
 .comment {
     background: white;
@@ -282,19 +306,14 @@ h2 {
     overflow-wrap: anywhere;
 }
 
-.comment strong {
-    color: #167ac6;
-}
+.comment strong { color: #167ac6; }
 
 .comment small {
     color: #888;
     margin-left: 8px;
 }
 
-.comment button {
-    float: right;
-    padding: 3px 7px;
-}
+.comment button { float: right; padding: 3px 7px; }
 
 .profile-header {
     background: white;
@@ -313,9 +332,7 @@ h2 {
     border-radius: 50%;
 }
 
-.profile-header p {
-    color: #666;
-}
+.profile-header p { color: #666; }
 
 .modal {
     display: none;
@@ -328,9 +345,7 @@ h2 {
     padding: 15px;
 }
 
-.modal.show {
-    display: flex;
-}
+.modal.show { display: flex; }
 
 .modal-content {
     background: white;
@@ -347,54 +362,21 @@ h2 {
     margin: 7px 0 15px;
 }
 
-.modal-content button {
-    margin: 4px 3px 4px 0;
-}
+.modal-content button { margin: 4px 3px 4px 0; }
 
-.empty {
-    color: #777;
-    padding: 20px 0;
-}
+.empty { color: #777; padding: 20px 0; }
 
 @media(max-width: 700px) {
-    header {
-        padding: 0 10px;
-        gap: 8px;
-    }
-
-    .logo {
-        min-width: auto;
-    }
-
-    .logo span {
-        font-size: 14px;
-    }
-
-    .logo img {
-        width: 32px;
-    }
-
-    .sidebar {
-        width: 125px;
-    }
-
-    .sidebar button {
-        padding: 11px 8px;
-        font-size: 12px;
-    }
-
-    main {
-        padding: 13px;
-    }
-
+    header { padding: 0 10px; gap: 8px; }
+    .logo { min-width: auto; }
+    .logo span { font-size: 14px; }
+    .logo img { width: 32px; }
+    .sidebar { width: 125px; }
+    .sidebar button { padding: 11px 8px; font-size: 12px; }
+    main { padding: 13px; }
     .video-grid {
         grid-template-columns: repeat(auto-fill, minmax(145px, 1fr));
         gap: 15px 10px;
-    }
-
-    .header-buttons button {
-        padding: 7px;
-        font-size: 12px;
     }
 }
 </style>
@@ -414,7 +396,32 @@ h2 {
     </div>
 
     <div class="header-buttons">
-        <button onclick="openAuth()">Sign in</button>
+        <button id="signInButton" onclick="openAuth()">Sign in</button>
+
+        <div id="accountArea" style="display:none;">
+            <button class="avatar-button" onclick="toggleAccountMenu()">
+                <img id="headerAvatar" src="" alt="My profile">
+            </button>
+
+            <div id="accountMenu">
+                <div class="menu-user">
+                    <strong id="menuUsername">User</strong>
+                    <small id="menuEmail"></small>
+                </div>
+
+                <button onclick="showMyProfile(); closeAccountMenu();">
+                    👤 My profile
+                </button>
+
+                <button onclick="showMyProfile(); closeAccountMenu();">
+                    ⚙ Edit profile
+                </button>
+
+                <button onclick="logout()">
+                    Log out
+                </button>
+            </div>
+        </div>
     </div>
 </header>
 
@@ -453,7 +460,6 @@ h2 {
 
 <section id="page-upload" class="page">
     <h2>Upload video</h2>
-
     <div class="form-box">
         <label>Video title</label>
         <input id="uploadTitle" placeholder="Enter video title">
@@ -473,7 +479,6 @@ h2 {
         <video id="watchPlayer" controls playsinline></video>
 
         <h2 id="watchTitle"></h2>
-
         <p id="watchDate" class="watch-meta"></p>
         <p id="watchViews" class="watch-meta"></p>
 
@@ -491,10 +496,8 @@ h2 {
 
         <div class="comments">
             <h3>Comments</h3>
-
             <textarea id="commentInput" placeholder="Write a comment..." style="width:100%;padding:10px;min-height:75px"></textarea>
             <button class="primary" onclick="sendComment()">Post comment</button>
-
             <div id="commentsList"></div>
         </div>
     </div>
@@ -503,7 +506,6 @@ h2 {
 <section id="page-profile" class="page">
     <div class="profile-header">
         <img id="profileAvatar" src="" alt="Profile picture">
-
         <div>
             <h2 id="profileUsername"></h2>
             <p id="profileBio"></p>
@@ -555,33 +557,20 @@ h2 {
 <script type="module">
 import { createClient } from 'https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/+esm';
 
-/* SUPABASE */
 const SUPABASE_URL = "https://fweelfzcjhfwcpqaibhl.supabase.co";
-const SUPABASE_KEY = "sb_publishable_QHVthJDCONjv8dd3BSvVrg_upWNMCwB";
+const SUPABASE_KEY = "sb_publishable_QHVthJDCjv8dd3BSvVrg_upWNMCwB";
 
 const supabase = createClient(SUPABASE_URL, SUPABASE_KEY);
 
 let currentUser = null;
 let currentVideo = null;
 let currentProfileId = null;
-
 let videos = [];
 let profiles = {};
 let currentLikes = [];
 let comments = [];
 
-/* HELPERS */
 const el = id => document.getElementById(id);
-
-function escapeHTML(value) {
-    return String(value ?? '').replace(/[&<>"']/g, char => ({
-        '&': '&amp;',
-        '<': '&lt;',
-        '>': '&gt;',
-        '"': '&quot;',
-        "'": '&#039;'
-    })[char]);
-}
 
 function username(userId) {
     return profiles[userId]?.username || 'Unknown user';
@@ -593,14 +582,29 @@ function avatarUrl(profile) {
 }
 
 function getVideoUrl(path) {
-    const { data } = supabase.storage.from('videos').getPublicUrl(path);
-    return data.publicUrl;
+    return supabase.storage.from('videos').getPublicUrl(path).data.publicUrl;
 }
 
 function formatDate(date) {
     if (!date) return '';
     return new Date(date).toLocaleDateString();
 }
+
+/* ACCOUNT MENU */
+window.toggleAccountMenu = function() {
+    const menu = el('accountMenu');
+    menu.style.display = menu.style.display === 'block' ? 'none' : 'block';
+};
+
+window.closeAccountMenu = function() {
+    el('accountMenu').style.display = 'none';
+};
+
+document.addEventListener('click', function(event) {
+    if (!event.target.closest('#accountArea')) {
+        closeAccountMenu();
+    }
+});
 
 /* NAVIGATION */
 window.showPage = function(page) {
@@ -618,14 +622,12 @@ window.showPage = function(page) {
     const nav = el('nav-' + page);
     if (nav) nav.classList.add('active');
 
-    if (page === 'home' || page === 'all' || page === 'newest' || page === 'mine') {
+    if (['home', 'all', 'newest', 'mine'].includes(page)) {
         renderVideos();
     }
 
-    if (page === 'mine') {
-        if (!currentUser) {
-            alert('Please sign in first.');
-        }
+    if (page === 'mine' && !currentUser) {
+        alert('Please sign in first.');
     }
 
     if (page === 'upload' && !currentUser) {
@@ -652,11 +654,7 @@ window.login = async function() {
     const email = el('authEmail').value.trim();
     const password = el('authPassword').value;
 
-    const { error } = await supabase.auth.signInWithPassword({
-        email,
-        password
-    });
-
+    const { error } = await supabase.auth.signInWithPassword({ email, password });
     el('authMessage').textContent = error ? error.message : 'Signed in!';
 };
 
@@ -669,10 +667,7 @@ window.register = async function() {
         return;
     }
 
-    const { error } = await supabase.auth.signUp({
-        email,
-        password
-    });
+    const { error } = await supabase.auth.signUp({ email, password });
 
     el('authMessage').textContent = error
         ? error.message
@@ -688,21 +683,25 @@ window.logout = async function() {
     }
 
     closeAuth();
+    closeAccountMenu();
 };
 
+/* AUTH STATE */
 async function updateAuth() {
     const { data } = await supabase.auth.getUser();
     currentUser = data.user;
 
-    const button = document.querySelector('.header-buttons button');
-    button.textContent = currentUser
-        ? 'Account: ' + (currentUser.email || 'Signed in')
-        : 'Sign in';
-
-    button.onclick = currentUser ? openAuth : openAuth;
+    el('signInButton').style.display = currentUser ? 'none' : 'block';
+    el('accountArea').style.display = currentUser ? 'block' : 'none';
 
     if (currentUser) {
         await loadOrCreateProfile();
+
+        const profile = profiles[currentUser.id];
+
+        el('headerAvatar').src = avatarUrl(profile);
+        el('menuUsername').textContent = profile?.username || 'User';
+        el('menuEmail').textContent = currentUser.email || '';
     }
 
     renderVideos();
@@ -745,9 +744,7 @@ async function loadOrCreateProfile() {
 }
 
 async function loadProfiles() {
-    const { data, error } = await supabase
-        .from('profiles')
-        .select('*');
+    const { data, error } = await supabase.from('profiles').select('*');
 
     if (error) {
         console.error(error);
@@ -755,15 +752,20 @@ async function loadProfiles() {
     }
 
     profiles = {};
+    (data || []).forEach(profile => profiles[profile.id] = profile);
 
-    (data || []).forEach(profile => {
-        profiles[profile.id] = profile;
-    });
+    if (currentUser) {
+        const profile = profiles[currentUser.id];
+        if (profile) {
+            el('headerAvatar').src = avatarUrl(profile);
+            el('menuUsername').textContent = profile.username || 'User';
+        }
+    }
 
     renderVideos();
 }
 
-window.showMyProfile = async function() {
+window.showMyProfile = function() {
     if (!currentUser) {
         openAuth();
         return;
@@ -780,9 +782,7 @@ window.openProfile = async function(userId) {
 };
 
 async function renderProfile(userId) {
-    if (!profiles[userId]) {
-        await loadProfiles();
-    }
+    if (!profiles[userId]) await loadProfiles();
 
     const profile = profiles[userId];
 
@@ -797,7 +797,6 @@ async function renderProfile(userId) {
     el('profileDate').textContent = 'Joined: ' + formatDate(profile.created_at);
 
     const isOwner = currentUser && currentUser.id === userId;
-
     el('profileEdit').style.display = isOwner ? 'block' : 'none';
 
     if (isOwner) {
@@ -805,8 +804,7 @@ async function renderProfile(userId) {
         el('editBio').value = profile.bio || '';
     }
 
-    const userVideos = videos.filter(video => video.user_id === userId);
-    renderCardsInto('profileVideos', userVideos);
+    renderCardsInto('profileVideos', videos.filter(video => video.user_id === userId));
 }
 
 window.saveProfile = async function() {
@@ -844,14 +842,12 @@ window.saveProfile = async function() {
         avatar_url = supabase.storage.from('avatars').getPublicUrl(path).data.publicUrl;
     }
 
-    const { error } = await supabase
-        .from('profiles')
-        .upsert({
-            id: currentUser.id,
-            username: newUsername,
-            bio,
-            avatar_url
-        });
+    const { error } = await supabase.from('profiles').upsert({
+        id: currentUser.id,
+        username: newUsername,
+        bio,
+        avatar_url
+    });
 
     if (error) {
         alert(error.message);
@@ -878,7 +874,6 @@ async function loadVideos() {
     }
 
     videos = data || [];
-
     await loadProfiles();
     renderVideos();
 }
@@ -912,9 +907,7 @@ function createCard(video) {
 
     const views = document.createElement('p');
     const count = Number(video.views || 0);
-
-    views.textContent = count.toLocaleString('en-US') +
-        (count === 1 ? ' view' : ' views');
+    views.textContent = count.toLocaleString('en-US') + ' views';
 
     text.append(title, author, views);
     info.append(avatar, text);
@@ -934,15 +927,13 @@ function renderCardsInto(containerId, list) {
         return;
     }
 
-    list.forEach(video => {
-        container.appendChild(createCard(video));
-    });
+    list.forEach(video => container.appendChild(createCard(video)));
 }
 
 window.renderVideos = function() {
     const query = el('searchInput').value.toLowerCase().trim();
 
-    let filtered = videos.filter(video => {
+    const filtered = videos.filter(video => {
         const title = (video.title || '').toLowerCase();
         const description = (video.description || '').toLowerCase();
         const author = username(video.user_id).toLowerCase();
@@ -983,13 +974,7 @@ window.uploadVideo = async function() {
         return;
     }
 
-    const allowedTypes = [
-        'video/mp4',
-        'video/webm',
-        'video/ogg'
-    ];
-
-    if (!allowedTypes.includes(file.type)) {
+    if (!['video/mp4', 'video/webm', 'video/ogg'].includes(file.type)) {
         alert('Only MP4, WebM and OGG videos are allowed.');
         return;
     }
@@ -1017,14 +1002,12 @@ window.uploadVideo = async function() {
         return;
     }
 
-    const { error } = await supabase
-        .from('videos')
-        .insert({
-            user_id: currentUser.id,
-            title,
-            description,
-            storage_path: path
-        });
+    const { error } = await supabase.from('videos').insert({
+        user_id: currentUser.id,
+        title,
+        description,
+        storage_path: path
+    });
 
     if (error) {
         alert(error.message);
@@ -1042,7 +1025,6 @@ window.uploadVideo = async function() {
 
     await loadVideos();
     showPage('all');
-
     alert('Video uploaded!');
 };
 
@@ -1059,7 +1041,6 @@ window.openVideo = async function(videoId) {
     );
 
     if (!viewError && newViews !== null) {
-        currentVideo.views = newViews;
         video.views = newViews;
     } else if (viewError) {
         console.error('Could not increment views:', viewError);
@@ -1077,7 +1058,6 @@ async function displayVideo(video) {
     el('watchPlayer').src = getVideoUrl(video.storage_path);
     el('watchTitle').textContent = video.title;
     el('watchDate').textContent = formatDate(video.created_at);
-
     el('watchViews').textContent =
         Number(video.views || 0).toLocaleString('en-US') + ' views';
 
@@ -1088,7 +1068,6 @@ async function displayVideo(video) {
     el('watchDescription').textContent = video.description || 'No description.';
 
     showPage('watch');
-
     await loadLikes();
     await loadComments();
 }
@@ -1113,7 +1092,6 @@ async function loadLikes() {
     }
 
     currentLikes = data || [];
-
     el('likeCount').textContent = currentLikes.length + ' likes';
 
     const liked = currentUser &&
@@ -1130,9 +1108,7 @@ window.toggleLike = async function() {
 
     if (!currentVideo) return;
 
-    const existing = currentLikes.find(
-        item => item.user_id === currentUser.id
-    );
+    const existing = currentLikes.find(item => item.user_id === currentUser.id);
 
     if (existing) {
         const { error } = await supabase
@@ -1146,12 +1122,10 @@ window.toggleLike = async function() {
             return;
         }
     } else {
-        const { error } = await supabase
-            .from('video_likes')
-            .insert({
-                video_id: currentVideo.id,
-                user_id: currentUser.id
-            });
+        const { error } = await supabase.from('video_likes').insert({
+            video_id: currentVideo.id,
+            user_id: currentUser.id
+        });
 
         if (error) {
             alert(error.message);
@@ -1224,16 +1198,13 @@ window.sendComment = async function() {
     if (!currentVideo) return;
 
     const content = el('commentInput').value.trim();
-
     if (!content) return;
 
-    const { error } = await supabase
-        .from('video_comments')
-        .insert({
-            video_id: currentVideo.id,
-            user_id: currentUser.id,
-            content
-        });
+    const { error } = await supabase.from('video_comments').insert({
+        video_id: currentVideo.id,
+        user_id: currentUser.id,
+        content
+    });
 
     if (error) {
         alert(error.message);
@@ -1267,9 +1238,8 @@ async function handleHash() {
         const id = hash.replace('#video/', '');
         const video = videos.find(item => item.id === id);
 
-        if (video) {
-            await openVideoWithoutHistory(video);
-        }
+        if (video) await openVideoWithoutHistory(video);
+
     } else if (hash.startsWith('#profile/')) {
         const id = hash.replace('#profile/', '');
         currentProfileId = id;
@@ -1291,6 +1261,5 @@ await loadVideos();
 await handleHash();
 
 </script>
-
 </body>
 </html>
